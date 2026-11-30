@@ -5,9 +5,9 @@ import { Metadata } from 'next'
 
 export async function generateMetadata(): Promise<Metadata> {
   const baseMetadata: Metadata = {
-    title: 'Branded and Logo Cupcakes Melbourne | The Cupcake Desire',
+    title: 'Custom Branded Cupcakes Melbourne | The Cupcake Desire',
     description:
-      'Logo cupcakes for Melbourne events and client gifts. Send your artwork, approve the mock-up, and we print it. Order by 12 noon for next-weekday delivery.',
+      'Branded cupcakes for Melbourne events and client gifts. Send your artwork, approve the mock-up and we print it. Order by 12 noon for next-weekday delivery.',
     keywords: [
       'branded cupcakes melbourne',
       'custom branded cupcakes',

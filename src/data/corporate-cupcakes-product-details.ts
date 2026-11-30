@@ -27,5 +27,5 @@ export const CORPORATE_CUPCAKES_PRODUCT_DETAILS: {
     },
   ],
   closing:
-    'Want bite-size cupcakes for a standing event? See [mini corporate cupcakes](/corporate/mini). To see how logo printing works, read about [branded cupcakes](/branded-cupcakes-melbourne).',
+    'Want bite-size cupcakes for a standing event? See [mini corporate cupcakes](/corporate/mini). To see how logo printing works, read about [branded cupcakes](/corporate).',
 }

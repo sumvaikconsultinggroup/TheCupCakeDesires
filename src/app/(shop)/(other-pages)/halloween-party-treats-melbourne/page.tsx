@@ -55,7 +55,7 @@ export default async function HalloweenPartyTreatsPage() {
         {
           heading: 'Halloween at the office',
           body: [
-            'A Halloween afternoon tea is an easy team moment. Mini cupcakes work well for shared tables, and branded cupcakes can carry your logo on our [branded cupcakes](/branded-cupcakes-melbourne) page. See our [corporate options](/corporate) for larger office orders.',
+            'A Halloween afternoon tea is an easy team moment. Mini cupcakes work well for shared tables, and branded cupcakes can carry your logo on our [branded cupcakes](/corporate) page. See our [corporate options](/corporate) for larger office orders.',
           ],
         },
         {

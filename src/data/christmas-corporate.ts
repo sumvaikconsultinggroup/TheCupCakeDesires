@@ -56,7 +56,7 @@ export const CHRISTMAS_CORPORATE_BRIEF = {
 export const CHRISTMAS_CORPORATE_SECTIONS: { heading: string; body: string }[] = [
   {
     heading: 'Can you add our logo to Christmas cupcakes?',
-    body: 'Yes, on our [corporate cupcakes box](/products/corporate-cupcakes). Choose a box of 12, 30, 50, 100, 200, 300 or 500, pick Vanilla, Chocolate or Mix of Both, and upload up to 4 logos as PNG, JPG or WEBP files (max 4MB). We print each logo on edible discs and mix them across your cupcakes. For custom branding, send us a brief for a tailored quote and mock-up. To see what makes a logo print cleanly, read [how logo printing works](/branded-cupcakes-melbourne).',
+    body: 'Yes, on our [corporate cupcakes box](/products/corporate-cupcakes). Choose a box of 12, 30, 50, 100, 200, 300 or 500, pick Vanilla, Chocolate or Mix of Both, and upload up to 4 logos as PNG, JPG or WEBP files (max 4MB). We print each logo on edible discs and mix them across your cupcakes. For custom branding, send us a brief for a tailored quote and mock-up. To see what makes a logo print cleanly, read [how logo printing works](/corporate).',
   },
   {
     heading: 'How much notice do Christmas orders need?',

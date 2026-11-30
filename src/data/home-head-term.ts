@@ -95,7 +95,7 @@ export const HOME_SECTION_C: HeadTermBlock = {
     'Ordering for an office or event? We print your logo on edible discs. Upload up to 4 logos, choose Vanilla, Chocolate or Mix of Both, and order boxes from 12, from $66 a box. Custom logos and edible prints on other designs are on request. See ',
     { text: 'corporate cupcakes', href: '/corporate' },
     ' or ',
-    { text: 'logo cupcakes', href: '/branded-cupcakes-melbourne' },
+    { text: 'logo cupcakes', href: '/corporate' },
     ', or call us on 03 9705 0051. For a personal box, ',
     { text: 'custom cupcakes', href: '/custom-cupcakes-melbourne' },
     ' let you pick every flavour, add a message or print a photo. For a whole cake, see ',
