@@ -127,7 +127,7 @@ export default function CustomCupcakesMelbournePage() {
               </li>
               <li>
                 <strong>Add a business logo.</strong> Logo orders sit on our{' '}
-                <Link href="/corporate" className={linkClass}>
+                <Link href="/branded-cupcakes-melbourne" className={linkClass}>
                   branded cupcakes
                 </Link>{' '}
                 page, and office or bulk orders go through{' '}
