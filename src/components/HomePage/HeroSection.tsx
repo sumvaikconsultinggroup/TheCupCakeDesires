@@ -114,7 +114,7 @@ export default function HeroSection() {
         {/* LEFT — copy */}
         <div className="flex flex-col justify-center md:col-span-6">
           <motion.p
-            initial={{ opacity: 0, y: 8 }}
+            initial={{ opacity: 1, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
             className="bake-eyebrow"
@@ -125,7 +125,7 @@ export default function HeroSection() {
 
           <motion.h1
             key={`t-${slide.id}`}
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 1, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65 }}
             className="bake-display-xl mt-6"
@@ -136,7 +136,7 @@ export default function HeroSection() {
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 1, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.1 }}
             className="bake-body-lg mt-7 max-w-[52ch]"
@@ -145,7 +145,7 @@ export default function HeroSection() {
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 1, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.2 }}
             className="mt-9 flex flex-wrap items-center gap-4"
@@ -184,7 +184,7 @@ export default function HeroSection() {
 
         {/* RIGHT — image placeholder */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 1, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.15 }}
           className="relative md:col-span-6"

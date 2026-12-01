@@ -42,7 +42,7 @@ export default function Newsletter({ className = '' }: { className?: string }) {
       <div className="mx-auto grid max-w-[1320px] grid-cols-1 gap-12 px-6 py-20 md:grid-cols-12 md:gap-16 md:px-10 md:py-28">
         {/* Left — image */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 1, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
@@ -78,7 +78,7 @@ export default function Newsletter({ className = '' }: { className?: string }) {
 
           <motion.form
             onSubmit={handleSubmit}
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 1, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.15 }}

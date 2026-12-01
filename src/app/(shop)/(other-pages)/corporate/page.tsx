@@ -311,7 +311,7 @@ export default function CorporatePage() {
             <div className="md:col-span-7">
               {isSubmitted ? (
                 <motion.div
-                  initial={{ opacity: 0, y: 14 }}
+                  initial={{ opacity: 1, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   className="rounded-2xl border border-line bg-cream p-10"
                 >
@@ -440,7 +440,7 @@ export default function CorporatePage() {
             {stats.map((s, i) => (
               <motion.div
                 key={s.l}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 1, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.06 }}
@@ -551,7 +551,7 @@ export default function CorporatePage() {
             {services.map((s, i) => (
               <motion.div
                 key={s.title}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 1, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
@@ -640,7 +640,7 @@ export default function CorporatePage() {
             </div>
 
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 1, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
@@ -665,7 +665,7 @@ export default function CorporatePage() {
         <div className="mx-auto max-w-[1320px] px-6 md:px-10">
           <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-16 md:items-center">
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 1, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
@@ -744,7 +744,7 @@ export default function CorporatePage() {
             {tiers.map((t, i) => (
               <motion.div
                 key={t.name}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 1, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
@@ -812,7 +812,7 @@ export default function CorporatePage() {
             {steps.map((s, i) => (
               <motion.li
                 key={s.n}
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 1, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
@@ -935,7 +935,7 @@ export default function CorporatePage() {
           <motion.button
             type="button"
             onClick={() => setPopupOpen(true)}
-            initial={{ opacity: 0, y: 24, scale: 0.9 }}
+            initial={{ opacity: 1, y: 24, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.9 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}

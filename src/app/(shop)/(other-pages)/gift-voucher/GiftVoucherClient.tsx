@@ -214,7 +214,7 @@ export default function GiftVoucherClient({
 
           {/* Hero image */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 1, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="relative"
@@ -261,7 +261,7 @@ export default function GiftVoucherClient({
             {tiers.map((tier, i) => (
               <motion.div
                 key={`${tier.amount}-${i}`}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 1, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: Math.min(i * 0.06, 0.2) }}
@@ -329,7 +329,7 @@ export default function GiftVoucherClient({
                 return (
                   <motion.div
                     key={b.title + i}
-                    initial={{ opacity: 0, y: 16 }}
+                    initial={{ opacity: 1, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: Math.min(i * 0.06, 0.2) }}
@@ -369,7 +369,7 @@ export default function GiftVoucherClient({
               {settings.howItWorks.map((step, i) => (
                 <motion.li
                   key={step.title + i}
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={{ opacity: 1, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: Math.min(i * 0.06, 0.2) }}

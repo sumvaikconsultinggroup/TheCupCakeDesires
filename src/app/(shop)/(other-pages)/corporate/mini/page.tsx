@@ -318,7 +318,7 @@ export default function MiniCorporatePage() {
             <div className="md:col-span-7">
               {isSubmitted ? (
                 <motion.div
-                  initial={{ opacity: 0, y: 14 }}
+                  initial={{ opacity: 1, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   className="rounded-2xl border border-line bg-cream p-10"
                 >
@@ -470,7 +470,7 @@ export default function MiniCorporatePage() {
             {stats.map((s, i) => (
               <motion.div
                 key={s.l}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 1, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.06 }}
@@ -552,7 +552,7 @@ export default function MiniCorporatePage() {
             {services.map((s, i) => (
               <motion.div
                 key={s.title}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 1, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
@@ -576,7 +576,7 @@ export default function MiniCorporatePage() {
         <div className="mx-auto max-w-[1320px] px-6 md:px-10">
           <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-12 md:gap-16">
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 1, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
@@ -655,7 +655,7 @@ export default function MiniCorporatePage() {
             {tiers.map((t, i) => (
               <motion.div
                 key={t.name}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 1, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
@@ -804,7 +804,7 @@ export default function MiniCorporatePage() {
       <AnimatePresence>
         {showStickyCta && !popupOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 1, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
             className="fixed bottom-5 right-5 z-40 md:bottom-8 md:right-8"

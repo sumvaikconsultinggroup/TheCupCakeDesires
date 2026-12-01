@@ -1,6 +1,8 @@
 'use client'
 
 import { isBrowserCrawler } from '@/lib/crawler-ua'
+import { shouldSkipIntro } from '@/lib/intro-splash'
+import { usePathname } from 'next/navigation'
 import { createContext, useCallback, useContext, useMemo, useState } from 'react'
 
 type LoadingContextValue = {
@@ -11,9 +13,11 @@ type LoadingContextValue = {
 const LoadingContext = createContext<LoadingContextValue | null>(null)
 
 export function LoadingProvider({ children }: { children: React.ReactNode }) {
-  // Skip the brand intro for SEO crawlers so JS-rendered crawls aren't stuck
-  // behind the full-screen overlay.
-  const [introComplete, setIntroComplete] = useState(() => isBrowserCrawler())
+  const pathname = usePathname()
+  // Skip for SEO crawlers and CWV landings so first paint isn't gated on the splash.
+  const [introComplete, setIntroComplete] = useState(
+    () => isBrowserCrawler() || shouldSkipIntro(pathname)
+  )
 
   const completeIntro = useCallback(() => {
     setIntroComplete(true)

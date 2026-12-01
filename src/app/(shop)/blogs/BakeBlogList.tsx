@@ -105,7 +105,7 @@ function CoverImage({
 function PostCard({ post, index }: { post: BlogPost; index: number }) {
   return (
     <motion.article
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 1, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.45, delay: Math.min(index * 0.05, 0.3) }}
@@ -171,7 +171,7 @@ export default function BakeBlogList({
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-16 md:items-end">
             <div className="md:col-span-8">
               <motion.p
-                initial={{ opacity: 0, y: 8 }}
+                initial={{ opacity: 1, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
                 className="bake-eyebrow"
@@ -180,7 +180,7 @@ export default function BakeBlogList({
                 Stories from the kitchen
               </motion.p>
               <motion.h1
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 1, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.06 }}
                 className="bake-display-xl mt-6 max-w-[20ch]"
@@ -189,7 +189,7 @@ export default function BakeBlogList({
                 <span className="bake-display-italic text-rose-accent">small joys.</span>
               </motion.h1>
               <motion.p
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 1, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.12 }}
                 className="bake-body-lg mt-6 max-w-[58ch]"
@@ -233,7 +233,7 @@ export default function BakeBlogList({
         <section className="bg-ivory py-16 md:py-20">
           <div className="mx-auto max-w-[1320px] px-6 md:px-10">
             <motion.article
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 1, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}

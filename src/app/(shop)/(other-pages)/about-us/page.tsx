@@ -98,7 +98,7 @@ export default function AboutUsPage() {
 
         <div className="relative mx-auto flex min-h-[78vh] max-w-[1320px] items-end px-6 py-16 md:min-h-[88vh] md:items-center md:px-10 md:py-24">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 1, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65 }}
             className="max-w-136"
@@ -163,7 +163,7 @@ export default function AboutUsPage() {
           </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 1, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
@@ -249,7 +249,7 @@ export default function AboutUsPage() {
       <section className="bg-ivory pb-16 md:pb-24">
         <div className="mx-auto max-w-[1320px] px-6 md:px-10">
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 1, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
@@ -291,7 +291,7 @@ export default function AboutUsPage() {
             {values.map((v, i) => (
               <motion.li
                 key={v.name}
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 1, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
@@ -348,7 +348,7 @@ export default function AboutUsPage() {
             {dayInKitchen.map((d, i) => (
               <motion.li
                 key={d.time}
-                initial={{ opacity: 0, x: -14 }}
+                initial={{ opacity: 1, x: -14 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: Math.min(i * 0.06, 0.3) }}
@@ -401,7 +401,7 @@ export default function AboutUsPage() {
               {noGo.map((n, i) => (
                 <motion.li
                   key={n}
-                  initial={{ opacity: 0, x: 10 }}
+                  initial={{ opacity: 1, x: 10 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.45, delay: i * 0.06 }}
@@ -488,7 +488,7 @@ export default function AboutUsPage() {
             </div>
 
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 1, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}

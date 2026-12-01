@@ -1033,6 +1033,37 @@
   }
 }
 
+/*
+ * Brand intro splash: hold ~0.85s then wipe up.
+ * CSS-driven so the curtain clears even if JS is slow or disabled
+ * (previously GSAP left a permanent cream overlay in raw HTML).
+ */
+@keyframes intro-splash-wipe {
+  0%,
+  60.7% {
+    transform: scaleY(1);
+    visibility: visible;
+  }
+  100% {
+    transform: scaleY(0);
+    visibility: hidden;
+  }
+}
+
+.intro-splash {
+  transform-origin: top center;
+  animation: intro-splash-wipe 1.4s cubic-bezier(0.87, 0, 0.13, 1) forwards;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-splash {
+    animation: none;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
 @utility fade--animation__dot {
   animation-name: opacityAndWidthUp;
   animation-duration: 150ms;

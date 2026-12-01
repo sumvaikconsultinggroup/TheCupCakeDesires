@@ -33,7 +33,7 @@ export default function CategoryShowcase({ section }: CategoryShowcaseProps) {
           {section.tiles.map((tile, i) => (
             <motion.div
               key={`${tile.handle}-${i}`}
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 1, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.55, delay: Math.min(i * 0.06, 0.3) }}

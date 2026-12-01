@@ -26,7 +26,7 @@ export default function TrustStrip() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-14 lg:gap-20">
           {/* ─── LEFT: Image + floating credentials ─── */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 1, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
@@ -74,7 +74,7 @@ export default function TrustStrip() {
           {/* ─── RIGHT: Editorial content ─── */}
           <div className="md:col-span-7">
             <motion.p
-              initial={{ opacity: 0, y: 8 }}
+              initial={{ opacity: 1, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
@@ -85,7 +85,7 @@ export default function TrustStrip() {
             </motion.p>
 
             <motion.h2
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 1, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.05 }}
@@ -96,7 +96,7 @@ export default function TrustStrip() {
             </motion.h2>
 
             <motion.p
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 1, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.1 }}
@@ -109,7 +109,7 @@ export default function TrustStrip() {
 
             {/* Editorial pull-quote */}
             <motion.figure
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 1, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.18 }}
@@ -121,7 +121,7 @@ export default function TrustStrip() {
                   fontSize: 'clamp(20px, 2.2vw, 26px)',
                   lineHeight: 1.4,
                   fontWeight: 400,
-                }}
+               }}
               >
                 &ldquo;We&rsquo;re not trying to scale &mdash; we&rsquo;re trying to be the bakery
                 your friend recommends.&rdquo;
@@ -133,7 +133,7 @@ export default function TrustStrip() {
 
             {/* Mini features — 3 across */}
             <motion.ul
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 1, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.24 }}
@@ -154,7 +154,7 @@ export default function TrustStrip() {
 
             {/* CTAs */}
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 1, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.32 }}

@@ -108,7 +108,7 @@ export default function CombosDeals() {
         {active.slice(0, 6).map((combo, i) => (
           <motion.div
             key={combo._id}
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 1, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: Math.min(i * 0.06, 0.3) }}

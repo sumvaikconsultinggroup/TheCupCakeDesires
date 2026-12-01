@@ -77,7 +77,7 @@ export default function HeroCollage({ className = '' }: { className?: string }) 
         {/* ─── CENTER COPY (cols 5-8) — STATIC ─── */}
         <div className="relative col-span-12 flex flex-col items-center justify-center text-center md:col-span-4 md:px-4">
           <motion.p
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 1, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55 }}
             className="bake-script text-rose-accent"
@@ -86,7 +86,7 @@ export default function HeroCollage({ className = '' }: { className?: string }) 
           </motion.p>
 
           <motion.h1
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 1, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.05 }}
             className="bake-display-xl mt-4"
@@ -97,7 +97,7 @@ export default function HeroCollage({ className = '' }: { className?: string }) 
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 1, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.12 }}
             className="bake-body mt-6 max-w-[44ch] mx-auto leading-relaxed"
@@ -107,7 +107,7 @@ export default function HeroCollage({ className = '' }: { className?: string }) 
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 1, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.18 }}
             className="mt-8 flex flex-wrap items-center justify-center gap-3"
@@ -241,7 +241,7 @@ function SprinkleDots() {
             width: d.s,
             height: d.s,
             transform: `rotate(${d.r}deg)`,
-          }}
+         }}
         />
       ))}
     </>

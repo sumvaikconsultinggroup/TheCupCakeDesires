@@ -80,7 +80,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
         <div className="absolute inset-x-0 bottom-0 pb-12">
           <div className="container mx-auto px-4">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               className="mx-auto max-w-4xl"
             >
@@ -155,7 +155,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
           <div className="grid gap-12 lg:grid-cols-[1fr,280px]">
             {/* Main Content */}
             <motion.article
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
               className="prose prose-lg max-w-none dark:prose-invert"
@@ -166,7 +166,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
             <aside className="space-y-8">
               {/* Share */}
               <motion.div
-                initial={{ opacity: 0, x: 20 }}
+                initial={{ opacity: 1, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.3 }}
                 className="sticky top-24 rounded-2xl bg-neutral-100 p-6 dark:bg-neutral-800"
@@ -209,7 +209,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
               {/* Tags */}
               {post.tags && post.tags.length > 0 && (
                 <motion.div
-                  initial={{ opacity: 0, x: 20 }}
+                  initial={{ opacity: 1, x: 20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.4 }}
                 >
@@ -233,7 +233,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
           {/* Author Bio */}
           {post.author.bio && (
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5 }}
               className="mt-12 flex items-start gap-4 rounded-2xl bg-neutral-100 p-6 dark:bg-neutral-800"
@@ -261,7 +261,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
           {/* Related Posts */}
           {relatedPosts.length > 0 && (
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6 }}
               className="mt-16"

@@ -43,7 +43,7 @@ export default function CollectionsShowcase({ section }: CollectionsShowcaseProp
             return (
               <motion.div
                 key={`${tile.handle}-${i}`}
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 1, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.55, delay: Math.min(i * 0.07, 0.3) }}
