@@ -1,6 +1,7 @@
 'use client'
 
 import { AnimatePresence, motion } from 'framer-motion'
+import { fadeInMotion, useAllowMotion } from '@/hooks/useAllowMotion'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import ImagePlaceholder from '../ImagePlaceholder'
@@ -46,6 +47,7 @@ const slotF: Slot[] = [
 ]
 
 export default function HeroCollage({ className = '' }: { className?: string }) {
+  const allowMotion = useAllowMotion()
   return (
     <section
       className={`relative overflow-hidden bg-ivory ${className}`}
@@ -77,18 +79,14 @@ export default function HeroCollage({ className = '' }: { className?: string }) 
         {/* ─── CENTER COPY (cols 5-8) — STATIC ─── */}
         <div className="relative col-span-12 flex flex-col items-center justify-center text-center md:col-span-4 md:px-4">
           <motion.p
-            initial={{ opacity: 1, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55 }}
+            {...fadeInMotion(allowMotion, { y: 10, duration: 0.55 })}
             className="bake-script text-rose-accent"
           >
             Seasonal release · this week
           </motion.p>
 
           <motion.h1
-            initial={{ opacity: 1, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.05 }}
+            {...fadeInMotion(allowMotion, { y: 14, duration: 0.65, delay: 0.05 })}
             className="bake-display-xl mt-4"
           >
             Strawberries
@@ -97,9 +95,7 @@ export default function HeroCollage({ className = '' }: { className?: string }) 
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 1, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.12 }}
+            {...fadeInMotion(allowMotion, { y: 10, duration: 0.65, delay: 0.12 })}
             className="bake-body mt-6 max-w-[44ch] mx-auto leading-relaxed"
           >
             A whipped vanilla bean buttercream piped over a delicate almond sponge, crowned with a
@@ -107,9 +103,7 @@ export default function HeroCollage({ className = '' }: { className?: string }) 
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 1, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.18 }}
+            {...fadeInMotion(allowMotion, { y: 10, duration: 0.65, delay: 0.18 })}
             className="mt-8 flex flex-wrap items-center justify-center gap-3"
           >
             <Link href="/collections/new-arrivals" className="bake-btn bake-btn-rose">
@@ -241,7 +235,7 @@ function SprinkleDots() {
             width: d.s,
             height: d.s,
             transform: `rotate(${d.r}deg)`,
-         }}
+          }}
         />
       ))}
     </>

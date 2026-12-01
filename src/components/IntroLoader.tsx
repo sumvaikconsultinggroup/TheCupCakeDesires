@@ -1,8 +1,7 @@
 'use client'
 
 import { isBrowserCrawler } from '@/lib/crawler-ua'
-import { shouldSkipIntro } from '@/lib/intro-splash'
-import { usePathname } from 'next/navigation'
+import gsap from 'gsap'
 import { useEffect, useRef, useState } from 'react'
 
 type IntroLoaderProps = {
@@ -10,20 +9,17 @@ type IntroLoaderProps = {
 }
 
 /**
- * Brand splash — no "Loading" animation.
- * Opens on the rose ribbon + wordmark, holds briefly, then wipes away.
- *
- * The wipe is CSS-driven so it completes even before hydration / without JS.
- * GSAP was previously required; if JS never ran the cream curtain stayed forever.
+ * Brand splash — mounted only after hydration so SSR / no-JS HTML never
+ * includes the fixed cream curtain (GSC soft-404 blank screenshots).
  */
 export default function IntroLoader({ onComplete }: IntroLoaderProps) {
-  const pathname = usePathname()
-  const skipIntro = isBrowserCrawler() || shouldSkipIntro(pathname)
   const introRef = useRef<HTMLDivElement>(null)
   const onCompleteRef = useRef(onComplete)
   onCompleteRef.current = onComplete
-  const [done, setDone] = useState(() => skipIntro)
-  const finishedRef = useRef(skipIntro)
+  // false on server + first client paint → React emits no splash markup in SSR.
+  const [mounted, setMounted] = useState(false)
+  const [done, setDone] = useState(false)
+  const finishedRef = useRef(false)
 
   const finish = () => {
     if (finishedRef.current) return
@@ -34,9 +30,14 @@ export default function IntroLoader({ onComplete }: IntroLoaderProps) {
   }
 
   useEffect(() => {
-    if (skipIntro) {
-      onCompleteRef.current?.()
-      setDone(true)
+    setMounted(true)
+  }, [])
+
+  useEffect(() => {
+    if (!mounted || done) return
+
+    if (isBrowserCrawler()) {
+      finish()
       return
     }
 
@@ -51,37 +52,36 @@ export default function IntroLoader({ onComplete }: IntroLoaderProps) {
     const prevOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
 
-    const onAnimationEnd = (event: AnimationEvent) => {
-      if (event.target !== intro) return
-      if (event.animationName !== 'intro-splash-wipe') return
-      finish()
-    }
+    const tl = gsap.timeline({
+      onComplete: () => {
+        document.body.style.overflow = prevOverflow
+        finish()
+      },
+    })
 
-    intro.addEventListener('animationend', onAnimationEnd)
-
-    // Don't leave the curtain stuck if animationend never fires.
-    const fallback = window.setTimeout(finish, 1600)
+    // Brand is already visible — brief beat, then cream curtain wipes up
+    tl.to({}, { duration: 0.85 })
+    tl.to(intro, { duration: 0.55, scaleY: 0, ease: 'expo.inOut' })
 
     return () => {
-      intro.removeEventListener('animationend', onAnimationEnd)
-      window.clearTimeout(fallback)
+      tl.kill()
       document.body.style.overflow = prevOverflow
     }
     // finish is stable via refs
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [skipIntro])
+  }, [mounted, done])
 
-  if (done) return null
+  // SSR + pre-hydration + finished: nothing in the HTML tree.
+  if (!mounted || done) return null
 
   return (
     <div
       ref={introRef}
       role="status"
       aria-label="The Cupcake Desire"
-      className="intro-splash fixed inset-0 z-100001 flex flex-col items-center justify-center overflow-hidden bg-cream text-cocoa"
+      className="fixed inset-0 z-100001 flex flex-col items-center justify-center overflow-hidden bg-cream text-cocoa"
       style={{ transformOrigin: 'top center', willChange: 'transform' }}
     >
-      {/* Rose ribbon — visible immediately (no Loading text) */}
       <div
         className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center justify-center gap-5 overflow-hidden"
         style={{

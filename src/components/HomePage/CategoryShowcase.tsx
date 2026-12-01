@@ -2,6 +2,7 @@
 
 import type { ResolvedShowcaseSection } from '@/lib/homepage-sections-defaults'
 import { motion } from 'framer-motion'
+import { fadeUpMotion, useAllowMotion } from '@/hooks/useAllowMotion'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -10,6 +11,7 @@ interface CategoryShowcaseProps {
 }
 
 export default function CategoryShowcase({ section }: CategoryShowcaseProps) {
+  const allowMotion = useAllowMotion()
   return (
     <section className="bg-cream py-16 md:py-24">
       <div className="mx-auto max-w-[1320px] px-6 md:px-10">
@@ -33,10 +35,7 @@ export default function CategoryShowcase({ section }: CategoryShowcaseProps) {
           {section.tiles.map((tile, i) => (
             <motion.div
               key={`${tile.handle}-${i}`}
-              initial={{ opacity: 1, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.55, delay: Math.min(i * 0.06, 0.3) }}
+              {...fadeUpMotion(allowMotion, { y: 18, duration: 0.55, delay: Math.min(i * 0.06, 0.3) })}
             >
               <Link
                 href={`/collections/${tile.handle}`}

@@ -1,6 +1,7 @@
 'use client'
 
 import { AnimatePresence, motion } from 'framer-motion'
+import { fadeInMotion, useAllowMotion } from '@/hooks/useAllowMotion'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import {
@@ -35,6 +36,7 @@ export default function ProductShowcase({
   description = 'A rotating selection of our most-loved bakes: switch between carousel and grid to browse the way you like.',
   ctaHref,
 }: Props) {
+  const allowMotion = useAllowMotion()
   const settings = { itemsPerRow: 4, maxItems: 12, ...displaySettings }
   const source = products && products.length > 0 ? products : []
   const sorted = sortProducts(source, sortOrder)
@@ -209,8 +211,7 @@ export default function ProductShowcase({
           {view === 'carousel' ? (
             <motion.div
               key="carousel"
-              initial={{ opacity: 1, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
+              {...fadeInMotion(allowMotion, { y: 10, duration: 0.35 })}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             >
@@ -279,8 +280,7 @@ export default function ProductShowcase({
           ) : (
             <motion.div
               key="grid"
-              initial={{ opacity: 1, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
+              {...fadeInMotion(allowMotion, { y: 10, duration: 0.35 })}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
               className={`grid gap-6 md:gap-8 ${gridColsClass(settings.itemsPerRow)}`}

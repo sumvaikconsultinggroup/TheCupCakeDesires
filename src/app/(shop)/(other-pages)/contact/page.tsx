@@ -286,7 +286,7 @@ export default function ContactPage() {
             <div className="md:col-span-7">
               {isSubmitted ? (
                 <motion.div
-                  initial={{ opacity: 1, y: 14 }}
+                  initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5 }}
                   className="rounded-2xl border border-line bg-ivory p-10"
@@ -440,7 +440,7 @@ export default function ContactPage() {
                   style={{
                     background:
                       'radial-gradient(circle at 50% 45%, transparent 0%, rgba(248, 234, 210, 0.18) 70%, rgba(248, 234, 210, 0.32) 100%)',
-                 }}
+                  }}
                 />
 
                 {/* Top-left chip — open in Google */}

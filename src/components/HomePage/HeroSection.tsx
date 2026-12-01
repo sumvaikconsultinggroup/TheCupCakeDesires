@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { fadeInMotion, useAllowMotion } from '@/hooks/useAllowMotion'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import ImagePlaceholder from '../ImagePlaceholder'
@@ -65,6 +66,7 @@ const fallbackSlides: Slide[] = [
 ]
 
 export default function HeroSection() {
+  const allowMotion = useAllowMotion()
   const [slides, setSlides] = useState<Slide[]>(fallbackSlides)
   const [current, setCurrent] = useState(0)
 
@@ -114,9 +116,7 @@ export default function HeroSection() {
         {/* LEFT — copy */}
         <div className="flex flex-col justify-center md:col-span-6">
           <motion.p
-            initial={{ opacity: 1, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            {...fadeInMotion(allowMotion, { y: 8, duration: 0.5 })}
             className="bake-eyebrow"
           >
             <span className="inline-block h-px w-8 align-middle bg-rose-accent mr-3" />
@@ -125,9 +125,7 @@ export default function HeroSection() {
 
           <motion.h1
             key={`t-${slide.id}`}
-            initial={{ opacity: 1, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65 }}
+            {...fadeInMotion(allowMotion, { y: 14, duration: 0.65 })}
             className="bake-display-xl mt-6"
           >
             {slide.titleA}{' '}
@@ -136,18 +134,14 @@ export default function HeroSection() {
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 1, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.1 }}
+            {...fadeInMotion(allowMotion, { y: 10, duration: 0.65, delay: 0.1 })}
             className="bake-body-lg mt-7 max-w-[52ch]"
           >
             {slide.description}
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 1, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.2 }}
+            {...fadeInMotion(allowMotion, { y: 10, duration: 0.65, delay: 0.2 })}
             className="mt-9 flex flex-wrap items-center gap-4"
           >
             <Link href={slide.ctaLink} className="bake-btn">
@@ -184,9 +178,7 @@ export default function HeroSection() {
 
         {/* RIGHT — image placeholder */}
         <motion.div
-          initial={{ opacity: 1, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.15 }}
+          {...fadeInMotion(allowMotion, { y: 18, duration: 0.7, delay: 0.15 })}
           className="relative md:col-span-6"
         >
           <ImagePlaceholder

@@ -49,7 +49,7 @@ export default function GlutenFreeCupcakesClient({ products }: Props) {
 
         <div className="relative mx-auto flex min-h-[78vh] max-w-[1320px] items-end px-6 py-16 md:min-h-[88vh] md:items-center md:px-10 md:py-24">
           <motion.div
-            initial={{ opacity: 1, y: 18 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             className="max-w-[760px]"
@@ -251,7 +251,7 @@ export default function GlutenFreeCupcakesClient({ products }: Props) {
             {GLUTEN_FREE_FLAVOURS.map((flavour, i) => (
               <motion.article
                 key={flavour.title}
-                initial={{ opacity: 1, y: 16 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.06 }}

@@ -347,7 +347,7 @@ export default function CorporateShowcaseHero({
                       <AnimatePresence mode="wait">
                         <motion.div
                           key={heroImage?.src || activeImage}
-                          initial={{ opacity: 1 }}
+                          initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
                           exit={{ opacity: 0 }}
                           transition={{ duration: 0.25 }}
@@ -411,7 +411,7 @@ export default function CorporateShowcaseHero({
                         onClick={() => {
                           setActiveImage(i)
                           setLightboxOpen(true)
-                       }}
+                        }}
                         className={`group relative overflow-hidden rounded-2xl bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-accent md:rounded-3xl ${
                           activeImage === i ? 'ring-2 ring-cocoa' : ''
                         }`}
@@ -452,7 +452,7 @@ export default function CorporateShowcaseHero({
                   <AnimatePresence mode="wait">
                     <motion.span
                       key={activeFlavour}
-                      initial={{ opacity: 1, y: 8 }}
+                      initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.2 }}
@@ -481,7 +481,7 @@ export default function CorporateShowcaseHero({
                 <AnimatePresence mode="wait">
                   <motion.p
                     key={`${selectedSizeId}-${activeFlavour}-${displayPrice}`}
-                    initial={{ opacity: 1, y: 6 }}
+                    initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
                     transition={{ duration: 0.2 }}
@@ -642,7 +642,7 @@ export default function CorporateShowcaseHero({
         {lightboxOpen && heroImage && (
           <motion.div
             className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-10"
-            initial={{ opacity: 1 }}
+            initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
@@ -658,7 +658,7 @@ export default function CorporateShowcaseHero({
               role="dialog"
               aria-modal="true"
               aria-label="Corporate gallery"
-              initial={{ opacity: 1, scale: 0.92, y: 16 }}
+              initial={{ opacity: 0, scale: 0.92, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
@@ -668,7 +668,7 @@ export default function CorporateShowcaseHero({
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeImage}
-                    initial={{ opacity: 1, scale: 1.04 }}
+                    initial={{ opacity: 0, scale: 1.04 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.98 }}
                     transition={{ duration: 0.3 }}

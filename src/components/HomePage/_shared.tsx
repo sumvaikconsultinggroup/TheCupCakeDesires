@@ -10,6 +10,7 @@ import {
   isGiantCupcakeInsideImage,
   isGiantCupcakeProduct,
 } from '@/lib/giant-cupcake-images'
+import { fadeUpMotion, useAllowMotion } from '@/hooks/useAllowMotion'
 import { motion } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -108,6 +109,7 @@ export function CakeProductCard({
 }) {
   const { addItem } = useCart()
   const { open: openAside } = useAside()
+  const allowMotion = useAllowMotion()
   const [hovered, setHovered] = useState(false)
   const variant = product.variants?.[0]
   const boxPrice = variant?.price || 0
@@ -164,10 +166,11 @@ export function CakeProductCard({
 
   return (
     <motion.div
-      initial={{ opacity: 1, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.45, delay: Math.min(index * 0.04, 0.32) }}
+      {...fadeUpMotion(allowMotion, {
+        y: 16,
+        delay: Math.min(index * 0.04, 0.32),
+        duration: 0.45,
+      })}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       className="group h-full"

@@ -306,7 +306,7 @@ export default function BlogListClient({ initialPosts, categories, featuredPosts
                 onClick={() => {
                   setSearchQuery('')
                   handleCategoryClick(null)
-               }}
+                }}
                 className="bake-btn bake-btn-ghost mt-8"
               >
                 Reset filters
@@ -330,7 +330,7 @@ export default function BlogListClient({ initialPosts, categories, featuredPosts
                 {posts.map((p, i) => (
                   <motion.article
                     key={p._id}
-                    initial={{ opacity: 1, y: 16 }}
+                    initial={{ opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.45, delay: Math.min(i * 0.04, 0.3) }}

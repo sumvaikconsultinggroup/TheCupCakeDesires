@@ -79,7 +79,7 @@ function formatDate(iso: string) {
 function ReviewCard({ r, delay = 0 }: { r: ReviewItem; delay?: number }) {
   return (
     <motion.figure
-      initial={{ opacity: 1, y: 16 }}
+      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, delay }}
       className="bake-card flex flex-col gap-4 p-7"

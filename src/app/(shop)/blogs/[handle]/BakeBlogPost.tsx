@@ -215,7 +215,7 @@ export default function BakeBlogPost({ post, related = [] }: Props) {
               {related.slice(0, 3).map((r, i) => (
                 <motion.article
                   key={r._id}
-                  initial={{ opacity: 1, y: 14 }}
+                  initial={{ opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.45, delay: i * 0.05 }}
