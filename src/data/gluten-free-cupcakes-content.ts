@@ -23,7 +23,7 @@ export const GLUTEN_FREE_FAQS = [
   {
     question: 'Can someone with coeliac disease eat these cupcakes?',
     answer:
-      'No. They are made with gluten-free ingredients, but the kitchen also handles gluten, so cross-contact is possible. Made in a shared kitchen that also handles nuts, gluten, dairy, eggs, soy and sesame, so not suitable for severe allergies or coeliac disease. For other dietary questions, please contact us before ordering. A gluten-free cupcake is made without gluten-containing ingredients like wheat flour, using alternative flours instead, such as rice, almond, or coconut flour. For baked goods with a touch of rustic charm, buckwheat flour offers a fantastic gluten-free option. Gluten-free cupcakes are not necessarily healthier than regular cupcakes, but it depends on the specific ingredients used.',
+      'No. They are made with gluten-free ingredients, but the kitchen also handles gluten, so cross-contact is possible. Made in a shared kitchen that also handles nuts, gluten, dairy, eggs, soy and sesame, so not suitable for severe allergies or coeliac disease. For other dietary questions, please contact us before ordering.',
   },
   {
     question: 'Is there a gluten-free cupcake shop near me?',
