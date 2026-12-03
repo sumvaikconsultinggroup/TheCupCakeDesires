@@ -67,6 +67,13 @@ export default function GlutenFreeCupcakesClient({ products }: Props) {
               so not suitable for severe allergies or coeliac disease. For other dietary questions,
               please contact us before ordering.
             </p>
+            <p className="bake-body-lg mt-5 max-w-[52ch] text-cocoa-soft">
+              For a buying checklist, see{' '}
+              <Link href="/blogs/where-to-buy-gluten-free-cupcakes" className="font-medium text-cocoa underline decoration-rose-accent underline-offset-4">
+                where to buy gluten-free cupcakes
+              </Link>
+              .
+            </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href="#shop-gluten-free" className="bake-btn bake-btn-rose">
                 Order gluten-free cupcakes
