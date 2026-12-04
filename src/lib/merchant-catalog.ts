@@ -7,6 +7,7 @@
 
 import { BRAND_NAME } from '@/lib/brand'
 import { isEnquiryOnlyProduct } from '@/lib/enquiry-only-products'
+import { isKitchenClosedDate, melbourneDateISO } from '@/lib/order-closure'
 import { sha1Hex } from '@/lib/sha1'
 import { absoluteUrl, getSiteUrl } from '@/lib/site-url'
 import { CAKE_CATEGORIES, leadDaysForItems } from '@/utils/deliveryArea'
@@ -434,6 +435,8 @@ function uniqueId(base: string, used: Set<string>): string {
 }
 
 function inStockFor(variant: MerchantVariantInput): boolean {
+  // Holiday break: checkout refuses every order while today is a closed date (order-closure.ts).
+  if (isKitchenClosedDate(melbourneDateISO())) return false
   return (variant.inventoryQty ?? 10) > 0
 }
 
