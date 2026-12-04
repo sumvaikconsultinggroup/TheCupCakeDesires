@@ -11,6 +11,7 @@ import {
   metroMelbournePostalCodes,
   payableVariantPrices,
 } from '@/lib/merchant-catalog'
+import { isKitchenClosedDate, melbourneDateISO } from '@/lib/order-closure'
 import { getSiteUrl } from '@/lib/site-url'
 
 export const siteConfig = {
@@ -157,7 +158,9 @@ export function generateProductSchema(product: {
   const lowPrice = variantPrices.length ? Math.min(...variantPrices) : undefined
   const highPrice = variantPrices.length ? Math.max(...variantPrices) : undefined
   const sku = product.variants?.[0]?.sku || product.handle
-  const inStock = (product.variants || []).some((v) => (v.inventoryQty ?? 10) > 0)
+  // Holiday break: checkout refuses every order while today is a closed date (order-closure.ts).
+  const orderingClosedToday = isKitchenClosedDate(melbourneDateISO())
+  const inStock = !orderingClosedToday && (product.variants || []).some((v) => (v.inventoryQty ?? 10) > 0)
   const ratingCount = product.ratingSummary?.count || product.reviews?.length || 0
   const avgRating = product.ratingSummary?.count
     ? product.ratingSummary.average

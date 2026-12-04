@@ -11,6 +11,7 @@
     "lint": "next lint",
     "test:sanitize-cms-html": "tsx src/lib/sanitize-cms-html.test.ts",
     "test:merchant-feed": "tsx src/lib/merchant-catalog.test.ts",
+    "test:kitchen-closure-oos": "tsx src/lib/kitchen-closure-availability.test.ts",
     "verify:merchant-feed": "tsx scripts/verify-google-merchant-feed.ts",
     "test:gsc-t1": "tsx src/lib/gsc-t1.test.ts",
     "test:redirect-hops": "tsx scripts/check-redirect-hops.ts",
