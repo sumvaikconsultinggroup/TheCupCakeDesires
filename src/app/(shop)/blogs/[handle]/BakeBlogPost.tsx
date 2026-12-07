@@ -22,9 +22,16 @@ interface BlogPost {
   readingTime?: number
 }
 
+interface FaqItem {
+  question: string
+  answer: string
+}
+
 interface Props {
   post: BlogPost
   related?: BlogPost[]
+  faqHeading?: string
+  faqs?: FaqItem[]
 }
 
 function formatDate(iso?: string) {
@@ -36,7 +43,7 @@ function formatDate(iso?: string) {
   })
 }
 
-export default function BakeBlogPost({ post, related = [] }: Props) {
+export default function BakeBlogPost({ post, related = [], faqHeading, faqs }: Props) {
   const authorName = post.author?.name || 'The Cupcake Desire'
   const authorAvatar = post.author?.avatar || (
     authorName === RUPAL_MAHAJAN_AUTHOR.name ? RUPAL_MAHAJAN_AUTHOR.avatar : undefined
@@ -140,6 +147,24 @@ export default function BakeBlogPost({ post, related = [] }: Props) {
               className="bake-prose"
               dangerouslySetInnerHTML={{ __html: post.contentHtml || '' }}
             />
+
+            {faqHeading && faqs && faqs.length > 0 && (
+              <div className="mt-12">
+                <h2 className="font-bake-display text-[26px] font-medium text-cocoa md:text-[28px]">
+                  {faqHeading}
+                </h2>
+                <dl className="mt-6 space-y-6">
+                  {faqs.map((faq) => (
+                    <div key={faq.question}>
+                      <dt className="font-bake-display text-[18px] font-medium text-cocoa md:text-[20px]">
+                        {faq.question}
+                      </dt>
+                      <dd className="bake-body mt-2 text-cocoa-soft">{faq.answer}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            )}
 
             {post.tags && post.tags.length > 0 && (
               <div className="mt-12 border-t border-line pt-8">
