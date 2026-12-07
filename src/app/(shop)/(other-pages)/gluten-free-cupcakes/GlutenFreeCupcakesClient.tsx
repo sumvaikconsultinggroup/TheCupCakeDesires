@@ -20,12 +20,54 @@ import {
 import { motion } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
+import { useEffect, useState } from 'react'
+
+/**
+ * SSR-safe motion gate (same pattern as useAllowMotion / fadeInMotion / fadeUpMotion
+ * in PR #144, inlined here so this file does not depend on #144 landing first).
+ * Motion is off on the server, on the first client paint and for reduced-motion
+ * users, so Framer never streams style="opacity:0" into the server HTML.
+ */
+function useAllowMotion(): boolean {
+  const [allow, setAllow] = useState(false)
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const sync = () => setAllow(!mq.matches)
+    sync()
+    mq.addEventListener('change', sync)
+    return () => mq.removeEventListener('change', sync)
+  }, [])
+  return allow
+}
+
+function fadeInMotion(allowMotion: boolean, opts?: { y?: number; duration?: number }) {
+  if (!allowMotion) return { initial: false as const, animate: { opacity: 1, y: 0 } }
+  return {
+    initial: { opacity: 0, y: opts?.y ?? 10 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: opts?.duration ?? 0.55 },
+  }
+}
+
+function fadeUpMotion(
+  allowMotion: boolean,
+  opts?: { y?: number; delay?: number; duration?: number }
+) {
+  if (!allowMotion) return { initial: false as const }
+  return {
+    initial: { opacity: 0, y: opts?.y ?? 12 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true as const },
+    transition: { duration: opts?.duration ?? 0.45, delay: opts?.delay ?? 0 },
+  }
+}
 
 type Props = {
   products: Product[]
 }
 
 export default function GlutenFreeCupcakesClient({ products }: Props) {
+  const allowMotion = useAllowMotion()
   return (
     <main className="bake-canvas">
       {/* ─── Hero ─── */}
@@ -49,9 +91,7 @@ export default function GlutenFreeCupcakesClient({ products }: Props) {
 
         <div className="relative mx-auto flex min-h-[78vh] max-w-[1320px] items-end px-6 py-16 md:min-h-[88vh] md:items-center md:px-10 md:py-24">
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            {...fadeInMotion(allowMotion, { y: 18, duration: 0.6 })}
             className="max-w-[760px]"
           >
             <p className="bake-eyebrow">
@@ -251,10 +291,7 @@ export default function GlutenFreeCupcakesClient({ products }: Props) {
             {GLUTEN_FREE_FLAVOURS.map((flavour, i) => (
               <motion.article
                 key={flavour.title}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.06 }}
+                {...fadeUpMotion(allowMotion, { y: 16, delay: i * 0.06, duration: 0.4 })}
                 className="group overflow-hidden rounded-2xl border border-line bg-ivory transition-all duration-300 hover:-translate-y-1 hover:border-rose-accent hover:shadow-[0_24px_55px_-28px_rgba(46,31,21,0.3)]"
               >
                 <div className="relative aspect-square overflow-hidden bg-cream">
