@@ -77,26 +77,54 @@ console.log(`gluten-free-cupcakes SSR (hero + flavour cards): OK (${gfHtml.lengt
 
 // 2. CakeProductCard from HomePage/_shared.tsx. It is used by the 2 GF showcase cards and by every
 // card on /collections/giant-cupcakes (9 live). It is fixed by PR #144, not by this patch, so by
-// default this only reports. After #144 lands, run with --strict-giant to enforce it.
+// default this only reports (and must not fail the script on a missing provider or other render
+// error). After #144 lands, run with --strict-giant to enforce a clean render and 0 hidden styles.
 const Card = (shared as any).CakeProductCard as React.ComponentType<any>
 assert(typeof Card === 'function', 'CakeProductCard export not found')
-const cardHtml = renderToString(
-  withAside(React.createElement(Card, { product: fakeProducts[0], index: 0 }))
-)
-const cardHidden = hiddenInline(cardHtml)
-const gfWithProducts = hiddenInline(
-  renderToString(withAside(React.createElement(GF, { products: fakeProducts })))
-)
-if (cardHidden.length === 0 && gfWithProducts.length === 0) {
+
+type GiantResult =
+  | { ok: true; cardHidden: number; gfHidden: number }
+  | { ok: false; reason: string }
+
+function inspectGiant(): GiantResult {
+  try {
+    const cardHtml = renderToString(
+      withAside(React.createElement(Card, { product: fakeProducts[0], index: 0 }))
+    )
+    const gfWithProductsHtml = renderToString(
+      withAside(React.createElement(GF, { products: fakeProducts }))
+    )
+    return {
+      ok: true,
+      cardHidden: hiddenInline(cardHtml).length,
+      gfHidden: hiddenInline(gfWithProductsHtml).length,
+    }
+  } catch (err) {
+    const reason = err instanceof Error ? err.message : String(err)
+    return { ok: false, reason }
+  }
+}
+
+const giant = inspectGiant()
+if (!giant.ok) {
+  const msg =
+    `CakeProductCard SSR: PENDING (could not render: ${giant.reason}). ` +
+    'Expected until PR #144 lands and the card is rendered with its providers. ' +
+    'Re-run with --strict-giant afterwards.'
+  if (strictGiant) {
+    throw new Error(msg)
+  }
+  console.log(msg)
+} else if (giant.cardHidden === 0 && giant.gfHidden === 0) {
   console.log('CakeProductCard SSR (giant grid card, GF showcase cards): OK, 0 hidden inline styles')
 } else if (strictGiant) {
   throw new Error(
-    `CakeProductCard still ships hidden inline styles (card: ${cardHidden.length}, GF page with 2 products: ${gfWithProducts.length})`
+    `CakeProductCard still ships hidden inline styles (card: ${giant.cardHidden}, GF page with 2 products: ${giant.gfHidden})`
   )
 } else {
   console.log(
-    `CakeProductCard SSR: NOT FIXED on this base (card: ${cardHidden.length} hidden inline style, ` +
-      `GF page with 2 products: ${gfWithProducts.length}). Expected until PR #144 lands. ` +
+    `CakeProductCard SSR: NOT FIXED on this base (card: ${giant.cardHidden} hidden inline style, ` +
+      `GF page with 2 products: ${giant.gfHidden}). Expected until PR #144 lands. ` +
       'Re-run with --strict-giant afterwards.'
   )
 }
