@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { fadeUpMotion, useAllowMotion } from '@/hooks/useAllowMotion'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -20,16 +21,14 @@ const miniFeatures = [
 ]
 
 export default function TrustStrip() {
+  const allowMotion = useAllowMotion()
   return (
     <section className="relative bg-ivory py-16 md:py-24">
       <div className="mx-auto max-w-[1320px] px-6 md:px-10">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-14 lg:gap-20">
           {/* ─── LEFT: Image + floating credentials ─── */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
+            {...fadeUpMotion(allowMotion, { y: 18, duration: 0.7 })}
             className="relative md:col-span-5"
           >
             <div className="relative aspect-4/5 w-full overflow-hidden rounded-3xl bg-cream-deep">
@@ -74,10 +73,7 @@ export default function TrustStrip() {
           {/* ─── RIGHT: Editorial content ─── */}
           <div className="md:col-span-7">
             <motion.p
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
+              {...fadeUpMotion(allowMotion, { y: 8, duration: 0.5 })}
               className="bake-eyebrow"
             >
               <span className="inline-block h-px w-8 align-middle bg-rose-accent mr-3" />
@@ -85,10 +81,7 @@ export default function TrustStrip() {
             </motion.p>
 
             <motion.h2
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.05 }}
+              {...fadeUpMotion(allowMotion, { y: 14, duration: 0.6, delay: 0.05 })}
               className="bake-display-lg mt-5 max-w-[20ch]"
             >
               Small batches.{' '}
@@ -96,10 +89,7 @@ export default function TrustStrip() {
             </motion.h2>
 
             <motion.p
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
+              {...fadeUpMotion(allowMotion, { y: 10, duration: 0.6, delay: 0.1 })}
               className="bake-body-lg mt-6 max-w-[58ch]"
             >
               Six years on, we&rsquo;re still the same tiny Narre Warren bakery that started in 200 sq.ft.
@@ -109,10 +99,7 @@ export default function TrustStrip() {
 
             {/* Editorial pull-quote */}
             <motion.figure
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.18 }}
+              {...fadeUpMotion(allowMotion, { y: 14, duration: 0.6, delay: 0.18 })}
               className="mt-8 border-l-2 border-rose-accent pl-6"
             >
               <blockquote
@@ -133,10 +120,7 @@ export default function TrustStrip() {
 
             {/* Mini features — 3 across */}
             <motion.ul
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.24 }}
+              {...fadeUpMotion(allowMotion, { y: 14, duration: 0.6, delay: 0.24 })}
               className="mt-10 grid grid-cols-1 gap-5 border-t border-line pt-8 sm:grid-cols-3 sm:gap-6"
             >
               {miniFeatures.map((f, i) => (
@@ -154,10 +138,7 @@ export default function TrustStrip() {
 
             {/* CTAs */}
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.32 }}
+              {...fadeUpMotion(allowMotion, { y: 10, duration: 0.6, delay: 0.32 })}
               className="mt-10 flex flex-wrap items-center gap-4"
             >
               <Link href="/about-us" className="bake-btn">
