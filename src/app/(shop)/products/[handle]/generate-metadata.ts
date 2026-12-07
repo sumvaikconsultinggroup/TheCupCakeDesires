@@ -5,6 +5,7 @@ import { effectiveMinOrderQty, isMerchantOfferExcluded, minimumPayablePrice } fr
 import { enrichProductSeo } from '@/lib/product-copy'
 import { siteConfig } from '@/lib/seo'
 import { descriptiveProductTitle, withBrand } from '@/lib/seo-title'
+import { isKitchenClosedDate, melbourneDateISO } from '@/lib/order-closure'
 import { getProductByHandle } from '@/lib/storefront-catalog'
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
@@ -59,6 +60,10 @@ export async function buildProductMetadata(
     `products/${handle}`
   )
 
+  // Holiday break: checkout refuses every order while today is a closed date (order-closure.ts).
+  const ogInStock =
+    !isKitchenClosedDate(melbourneDateISO()) && product.variants?.[0]?.inventoryQty > 0
+
   return {
     title,
     description,
@@ -103,8 +108,7 @@ export async function buildProductMetadata(
         : {
             'product:price:amount': String(price),
             'product:price:currency': 'AUD',
-            'product:availability':
-              product.variants?.[0]?.inventoryQty > 0 ? 'in stock' : 'out of stock',
+            'product:availability': ogInStock ? 'in stock' : 'out of stock',
           }),
       'product:category': product.productCategory || 'Cupcakes',
       // Brand lives only in Product JSON-LD (generateProductSchema) so GSC
