@@ -99,6 +99,22 @@ export const FAQ_PAGE_SECTIONS: FaqPageSection[] = [
         answer:
           'No. We deliver on weekdays only. We do not deliver on Saturdays, Sundays, or public holidays. If your occasion is on a Saturday, you can order for Friday delivery so your box is ready for the weekend.',
       },
+      // Seasonal: remove on or after Mon 11 Jan 2027.
+      {
+        question: 'What is the last day to order cupcakes before Christmas?',
+        answer:
+          "Order by 12 noon on Monday 14 December 2026 for our last delivery day, Tuesday 15 December. Our kitchen is closed from 16 December 2026 through 10 January 2027, so there is no baking or delivery on those days, including Christmas Day, Boxing Day and New Year's Day. Deliveries restart on Monday 11 January 2027.",
+      },
+      {
+        question: 'Can I order over the Christmas break for delivery in January?',
+        answer:
+          'Yes, if you order by Tuesday 15 December 2026. Until then you can book any delivery weekday from Monday 11 January 2027 onwards. From 16 December 2026 through 10 January 2027 we are not accepting any orders, so the website will not take a booking during that time. Ordering reopens on Monday 11 January.',
+      },
+      {
+        question: 'Can I order a cake for delivery in December?',
+        answer:
+          "Cakes are paused for delivery from 2 December through 15 December, and our kitchen is closed from 16 December 2026 through 10 January 2027. The next cake delivery day is Monday 11 January 2027. Cakes need 3 days' notice, and until 15 December you can book a cake for delivery from 11 January. Cupcakes stay available until Tuesday 15 December.",
+      },
       {
         question: 'What if I don’t receive my order on time or on the scheduled date?',
         answer:
