@@ -166,13 +166,13 @@ export const KEYWORD_BLOGS: KeywordBlog[] = [
   },
   {
     slug: 'how-to-make-a-smash-cake',
-    title: 'How to Make a Smash Cake',
+    title: 'How to Make a Smash Cake: Size and Tips',
     description:
-      'How to make a small smash cake for a first birthday: a four-inch vanilla sponge, a thin coat of frosting, and no hard decorations.',
+      'How to make a smash cake for a first birthday: the right size (a 10cm tin), an easy vanilla sponge, thin frosting, safe decorations and timing tips.',
     excerpt: 'A small cake for photos, not for the adults.',
     category: 'Guides',
     publishedAt: '2026-10-07',
-    updatedAt: '2026-10-20',
+    updatedAt: '2026-12-08',
     readingTime: 5,
     tags: ['how to make a smash cake', 'smash cake melbourne'],
     featuredImage: {
@@ -186,16 +186,69 @@ export const KEYWORD_BLOGS: KeywordBlog[] = [
         ],
       },
       {
+        heading: 'What is a smash cake?',
+        paragraphs: [
+          'A smash cake is a little cake made just for the baby, usually for a first birthday. The baby is allowed to grab it, squash it and taste it while someone takes photos, and the guests eat a separate cake or cupcakes. You will also hear people say cake smash. Strictly, the cake smash is the photo session and the smash cake is the cake in it.',
+        ],
+      },
+      {
+        heading: 'How big should a smash cake be?',
+        paragraphs: [
+          'A 10cm round, one layer high, is the sweet spot. That is about four inches across, roughly the size of a saucer. It fills the frame in photos without leaving half a cake on the floor. If your photographer wants more height, a 15cm (six inch) cake still works, but expect more mess and more leftovers. Twins should get one small cake each, so nobody has to share.',
+        ],
+      },
+      {
         heading: 'Size and bake',
         paragraphs: [
           'Use a 10cm tin and a half batch of the vanilla cupcake batter, baked as one cake for about 20 minutes at 170°C fan. Level the top. A single layer is enough. Two layers look taller in photos and are harder for a baby to manage.',
           'Spread a thin coat of buttercream. Skip sprinkles that are hard, and skip dark colours if you care about stains. Sit the baby down, take the photo, and take the cake away when they are done.',
+          'The batter is the same one we use in our [vanilla cupcake recipe](/blogs/vanilla-cupcake-recipe). Let the cake cool completely before you frost it, or the buttercream will melt and slide.',
+        ],
+      },
+      {
+        heading: 'Frosting and decorations',
+        paragraphs: [
+          'Keep the buttercream thin so small hands can break through to the sponge. Pale colours look soft in photos and are kinder to clothes than deep red, blue or black icing. Leave off anything a baby should not put in their mouth: hard sprinkles, cachous, toothpicks, wire, ribbon and plastic toppers. If you want a theme, put it on the backdrop, the high chair or the adults\' cupcakes instead.',
+        ],
+      },
+      {
+        heading: 'Simple smash cake ideas',
+        paragraphs: [
+          'A smash cake does not need a complicated design. These finishes look good on camera and stay easy for little fingers.',
+          'One pastel colour all over, with a soft swirl on top.',
+          'White buttercream with a few fresh berries pressed in, if your baby already eats them.',
+          'Two shades of frosting that pick up the party colours.',
+          'A big number 1 piped on top in buttercream, instead of a hard topper.',
+        ],
+      },
+      {
+        heading: 'Can a smash cake be less sweet?',
+        paragraphs: [
+          'Many parents bake a lower sugar version, for example by swapping some of the sugar for mashed ripe banana or unsweetened apple puree and using a thinner layer of frosting. It comes out denser than a sponge, which hardly matters for a cake that is mostly squashed. If you have questions about what your baby should eat, ask your GP or Maternal and Child Health nurse.',
+        ],
+      },
+      {
+        heading: 'Timing on the day',
+        paragraphs: [
+          'Bake the sponge the day before, let it cool completely, then wrap it. Frost it on the morning of the party. Plan the smash for after a feed and a nap, keep it to 10 or 15 minutes, and have wipes, a towel and a change of clothes within reach. Some babies dive straight in and some just stare at the cake for a while. Both make good photos.',
         ],
       },
       {
         heading: 'Ordering one in Melbourne',
         paragraphs: [
           'We bake smash cakes to order and deliver them on a weekday, with three days’ notice. The grown-up cupcakes are a separate box. We do not run the photo session.',
+          'Delivery covers Melbourne Metro on weekdays, generally between 9am and 3pm. Fees are typically $0 to $20 depending on your suburb, and delivery is free on orders over $100. Outside Metro by quote. To order, see [smash cakes for a first birthday in Melbourne](/melbourne/smash-cakes), and if the guests need something too, add [cupcakes for the party](/bday-party).',
+          'Eggless versions of our cakes are available, made with oil and water in place of the egg. Made in a shared kitchen that also handles nuts, gluten, dairy, eggs, soy and sesame, so not suitable for severe allergies or coeliac disease. For other dietary questions, please contact us before ordering.',
+        ],
+      },
+      {
+        heading: 'Smash cake questions',
+        paragraphs: [
+          'How big is a smash cake? Usually 10cm (about four inches) across and one layer high. Some families go up to 15cm for taller photos.',
+          'What age is a smash cake for? Most families do it for the first birthday, once the baby can sit up steadily, sometimes with a little support.',
+          'Is a cake smash the same as a smash cake? Not quite. The cake smash is the photo session, and the smash cake is the small cake used in it.',
+          'Can I make a smash cake the day before? Yes. Bake and wrap the sponge the day before, then frost it on the morning of the party so the buttercream looks fresh.',
+          'How much notice do you need to order one? Cakes need three days\' notice, and we deliver on weekdays across Melbourne Metro.',
         ],
       },
     ],
