@@ -237,7 +237,7 @@ export const KEYWORD_BLOGS: KeywordBlog[] = [
         heading: 'Ordering one in Melbourne',
         paragraphs: [
           'We bake smash cakes to order and deliver them on a weekday, with three days’ notice. The grown-up cupcakes are a separate box. We do not run the photo session.',
-          'Delivery covers Melbourne Metro on weekdays, generally between 9am and 3pm. Fees are typically $0 to $20 depending on your suburb, and delivery is free on orders over $100. Outside Metro, ask us for a quote. To order, see [smash cakes for a first birthday in Melbourne](/melbourne/smash-cakes), and if the guests need something too, add [cupcakes for the party](/bday-party).',
+          'Delivery covers Melbourne Metro on weekdays, generally between 9am and 3pm. Fees are typically $0 to $20 depending on your suburb, and delivery is free on orders over $100. Outside Metro by quote. To order, see [smash cakes for a first birthday in Melbourne](/melbourne/smash-cakes), and if the guests need something too, add [cupcakes for the party](/bday-party).',
           'Eggless versions of our cakes are available, made with oil and water in place of the egg. Made in a shared kitchen that also handles nuts, gluten, dairy, eggs, soy and sesame, so not suitable for severe allergies or coeliac disease. For other dietary questions, please contact us before ordering.',
         ],
       },
