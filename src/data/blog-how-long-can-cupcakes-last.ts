@@ -50,7 +50,7 @@ export const HOW_LONG_CUPCAKES_LAST_POST = {
 
 <p>In this guide, we explain how long cupcakes last at room temperature, in the refrigerator and in the freezer, along with practical storage tips for different types of frosting.</p>
 
-<p><strong>Quick answer:</strong> most cupcakes keep 1 to 2 days in an airtight container in a cool, dry place. Cupcakes with cream cheese, whipped cream or custard should go in the fridge at 5&deg;C or below and be eaten within 2 to 3 days. For longer storage, freeze unfrosted cupcakes for up to 2 to 3 months.</p>
+<p><strong>Quick answer:</strong> plain cupcakes keep 1 to 2 days in an airtight container in a cool, dry place. Cupcakes with cream cheese, whipped cream or custard should go in the fridge at 5&deg;C or below and be eaten within 2 to 3 days. For longer storage, freeze unfrosted cupcakes for up to 2 to 3 months.</p>
 
 <nav class="blog-toc" aria-label="Table of contents">
   <p>Table of contents</p>
