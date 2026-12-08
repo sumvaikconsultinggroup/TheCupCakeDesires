@@ -35,7 +35,8 @@ export const GPC_CUPCAKES = 'Food, Beverages & Tobacco > Food Items > Bakery > C
 export const GPC_CAKES = 'Food, Beverages & Tobacco > Food Items > Bakery > Cakes & Dessert Bars'
 export const GPC_BAKERY = 'Food, Beverages & Tobacco > Food Items > Bakery'
 
-export const MERCHANT_TRANSIT = { min: 0, max: 1 } as const
+// Hand delivered on the delivery day, so transit adds nothing on top of the checkout lead days.
+export const MERCHANT_TRANSIT = { min: 0, max: 0 } as const
 
 export type MerchantVariantInput = {
   option1Value?: string

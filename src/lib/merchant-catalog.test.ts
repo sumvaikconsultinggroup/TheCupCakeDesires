@@ -178,7 +178,7 @@ function main() {
   assert.equal(packItems[0].minHandlingTime, 2)
   assert.equal(packItems[0].maxHandlingTime, 2)
   assert.equal(packItems[0].minTransitTime, 0)
-  assert.equal(packItems[0].maxTransitTime, 1)
+  assert.equal(packItems[0].maxTransitTime, 0)
   assert.equal(packItems[0].itemGroupId, undefined)
   assert.equal(packItems[0].id, 'standard-cupcake-box-3')
   assert.ok(!packItems[0].id.includes('CCD-STD-3-RV'))
@@ -262,7 +262,7 @@ function main() {
   assert.equal(schema.offers?.shippingDetails?.deliveryTime?.handlingTime?.minValue, 2)
   assert.equal(schema.offers?.shippingDetails?.deliveryTime?.handlingTime?.maxValue, 2)
   assert.equal(schema.offers?.shippingDetails?.deliveryTime?.transitTime?.minValue, 0)
-  assert.equal(schema.offers?.shippingDetails?.deliveryTime?.transitTime?.maxValue, 1)
+  assert.equal(schema.offers?.shippingDetails?.deliveryTime?.transitTime?.maxValue, 0)
   assert.equal(schema.offers?.shippingDetails?.shippingRate?.minValue, DELIVERY_FEE_NEAR)
 
   const cakeSchema = generateProductSchema({ ...cakeProduct(), leadTimeCategory: 'Cakes' })
