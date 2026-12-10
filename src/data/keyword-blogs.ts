@@ -238,9 +238,9 @@ export const KEYWORD_BLOGS: KeywordBlog[] = [
   },
   {
     slug: 'are-macarons-gluten-free',
-    title: 'Are Macarons Gluten Free?',
+    title: 'Are Macarons Gluten Free? Yes, Mostly (What to Check)',
     description:
-      'Macarons are made with almond meal, not wheat flour. Our Melbourne kitchen also handles wheat, so read this before you order them as gluten-free.',
+      'Macarons use almond meal, egg whites and sugar, so no wheat flour. Fillings, flavourings and shared kitchens can add gluten. Buttercream usually has dairy.',
     excerpt: 'No wheat flour in the shell. Wheat is still in the kitchen.',
     category: 'Dietary',
     publishedAt: '2026-10-07',
@@ -254,7 +254,7 @@ export const KEYWORD_BLOGS: KeywordBlog[] = [
     sections: [
       {
         paragraphs: [
-          'A macaron shell is almond meal, egg white and sugar. There is no wheat flour in that mixture. That is why people call them gluten-free.',
+          'Yes, traditional macarons are gluten free because the shells use almond meal, egg whites and sugar, not wheat flour. They are not usually dairy free, since buttercream and ganache fillings typically contain dairy. Always check fillings, flavourings and how they were made.',
         ],
       },
       {
