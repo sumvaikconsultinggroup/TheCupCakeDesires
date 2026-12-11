@@ -24,9 +24,9 @@ export type KeywordBlog = {
 export const KEYWORD_BLOGS: KeywordBlog[] = [
   {
     slug: 'chocolate-cupcake-recipe',
-    title: 'Chocolate Cupcake Recipe with Chocolate Buttercream',
+    title: 'Chocolate Cupcake Recipe (Makes 12) with Easy Frosting',
     description:
-      'A home chocolate cupcake recipe: cocoa sponge and chocolate buttercream for 12 cupcakes. Or order the same flavour from The Cupcake Desire in Melbourne.',
+      'Home chocolate cupcake recipe that makes 12: cocoa sponge and chocolate buttercream frosting, simple steps. Or order the same flavour from us in Melbourne.',
     excerpt: 'Cocoa, butter and a chocolate frosting that sets. Twelve cupcakes, mixed in one bowl.',
     category: 'Recipes',
     publishedAt: '2026-10-07',
@@ -40,7 +40,7 @@ export const KEYWORD_BLOGS: KeywordBlog[] = [
     sections: [
       {
         paragraphs: [
-          'This is the plain chocolate cupcake we point people to when they want to bake a dozen at home: a cocoa sponge and a chocolate buttercream. It is not a copy of a shop recipe. If you would rather not turn the oven on, the chocolate chocolate cupcakes on our menu are the ordered version, delivered on a weekday in Melbourne.',
+          'This chocolate cupcake recipe makes 12 cakes from a cocoa sponge, finished with chocolate buttercream frosting. Mix the batter, bake at 170°C fan for 16 to 18 minutes, then cool fully before you top them. Key ingredients are butter, milk, eggs, caster sugar, plain flour and cocoa. Prefer not to bake? Order the same chocolate flavour in Melbourne.',
         ],
       },
       {
