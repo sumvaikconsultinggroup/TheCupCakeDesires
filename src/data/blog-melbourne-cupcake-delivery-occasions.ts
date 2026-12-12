@@ -342,6 +342,8 @@ export const MELBOURNE_CUPCAKE_DELIVERY_OCCASIONS_POST = {
 
 <p>Especially during warmer weather, decide where the cupcakes will be kept after delivery and before serving.</p>
 
+<p>Read this blog: <a href="https://thecupcakedesire.com.au/blogs/how-long-can-cupcakes-last">How Long Do Cupcakes Last in The Fridge ?</a> (<a href="https://thecupcakedesire.com.au/blogs/how-long-can-cupcakes-last">https://thecupcakedesire.com.au/blogs/how-long-can-cupcakes-last</a>)</p>
+
 <h2 id="how-to-plan-cupcake-delivery-for-a-corporate-office">How to Plan Cupcake Delivery for a Corporate Office</h2>
 
 <p>Corporate orders benefit from a straightforward planning process.</p>
