@@ -57,7 +57,7 @@ const MELBOURNE_ENTRY_LASTMOD: Record<string, string> = {
   'red-velvet': '2026-10-26',
   'same-day-cupcake-delivery': '2026-10-19',
   'shopping-centre-cupcakes': '2026-10-07',
-  'smash-cakes': '2026-10-26',
+  'smash-cakes': '2026-12-13',
   'sports-cakes': '2026-10-26',
   'unicorn-cake': '2026-10-26',
   'vanilla-cupcakes': '2026-10-26',
@@ -167,7 +167,8 @@ export const MELBOURNE_PAGES: MelbournePage[] = [
     heading: 'Smash cakes for a first birthday in Melbourne',
     breadcrumb: 'Smash cakes',
     intro: [
-      'A smash cake is a small cake a baby can sit with and pull apart for photos. It is not the cake the adults eat. We bake a plain, softly frosted smash cake in the colour of the party, and a separate box of cupcakes for everyone else.',
+      'A smash cake is a small, plain cake made for a baby to grab and pull apart at their first birthday, usually for photos. The guests eat a separate cake or cupcakes. We bake smash cakes to order in our Narre Warren kitchen and deliver them on weekdays across Melbourne Metro, with three days’ notice.',
+      'We keep the baby’s cake plain and softly frosted in the colour of the party, and bake a separate box of cupcakes for everyone else.',
       `${DELIVERY} Tell us the session date. Smash cakes are still cakes, so allow three days.`,
     ],
     sections: [
@@ -181,13 +182,47 @@ export const MELBOURNE_PAGES: MelbournePage[] = [
     ],
     faqs: [
       {
+        question: 'What is a smash cake?',
+        answer:
+          'A smash cake is a small cake a baby can sit with and pull apart, usually at a first birthday and often for photos. It is not the cake the adults eat. Keep it plain, with a thin coat of frosting and no nuts or hard lollies.',
+      },
+      {
         question: 'Do you make smash cakes in Melbourne?',
-        answer: 'Yes. They are custom small cakes. Contact us with the date and colour.',
+        answer:
+          'Yes. We bake smash cakes to order in our Narre Warren kitchen and hand-deliver them on weekdays across Melbourne Metro. They are custom small cakes, so [contact us](/contact) with the party date and colour, and allow three days’ notice.',
+      },
+      {
+        question: 'How much notice do you need for a smash cake?',
+        answer:
+          'Allow three days. Every order is baked to order, so tell us the date of the party or photo session when you book. We deliver on weekdays only, not on weekends, and we do not offer same-day delivery.',
+      },
+      {
+        question: 'How much is smash cake delivery in Melbourne?',
+        answer:
+          'Metro Melbourne delivery is $0 to $20 by suburb, and free over $100. Outside Metro by quote. Deliveries arrive on a weekday, generally between 9am and 3pm. [Check your suburb](/cupcake-delivery) before you order.',
+      },
+      {
+        question: 'How big should a smash cake be?',
+        answer:
+          'Small. A cake about 10cm (four inches) across and one layer high is enough for a baby to manage. Two layers look taller in photos but are harder for a baby to handle.',
+      },
+      {
+        question: 'Can I order cupcakes for the guests as well?',
+        answer:
+          'Yes. The smash cake is for the baby, so you can add a separate box of cupcakes for the adults. Those can be as decorated as you like.',
+      },
+      {
+        question: 'Do you run cake smash photo sessions?',
+        answer: 'No. We bake the smash cake and deliver it. We do not run the photo session.',
+      },
+      {
+        question: 'Do you have eggless, vegan or gluten-free options?',
+        answer: DIET,
       },
       {
         question: 'How do I make a smash cake at home?',
         answer:
-          'A four-inch vanilla sponge, a thin coat of buttercream and no hard decorations is the usual home version. Our guide walks through the steps, or we can bake it.',
+          'Bake a half batch of vanilla cupcake batter in a 10cm (four-inch) tin as one cake, for about 20 minutes at 170°C fan. Let it cool, level the top and spread a thin coat of buttercream. Skip hard sprinkles and nuts, and skip dark colours if you are worried about stains. [Our guide](/blogs/how-to-make-a-smash-cake) walks through the steps, or we can bake it for you.',
       },
     ],
     productHandles: ['custom-birthday-cake', 'vanilla-vanilla-round-cake', 'box-of-12-baby-neutral-cupcakes'],

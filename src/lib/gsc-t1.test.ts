@@ -34,7 +34,7 @@ type RedirectRule = {
 }
 
 const ROOT = join(import.meta.dirname, '../..')
-const TODAY = '2026-11-12'
+const TODAY = '2026-12-13'
 const FIRST_COMMIT = '2026-05-29'
 
 function read(rel: string) {
@@ -297,6 +297,7 @@ async function main() {
   assert.equal(MELBOURNE_PAGES.find((p) => p.slug === 'birthday-cakes')?.updatedAt, '2026-10-07')
   assert.equal(MELBOURNE_PAGES.find((p) => p.slug === 'same-day-cupcake-delivery')?.updatedAt, '2026-10-19')
   assert.equal(MELBOURNE_PAGES.find((p) => p.slug === 'custom-cakes')?.updatedAt, '2026-11-12')
+  assert.equal(MELBOURNE_PAGES.find((p) => p.slug === 'smash-cakes')?.updatedAt, '2026-12-13')
 
   const quoteHits = execFileSync(
     'grep',

@@ -123,7 +123,7 @@ const nextConfig = {
 
   async redirects() {
     // Old WordPress / WooCommerce paths → current storefront (301).
-    // Skipped (no close page yet): /careers, /franchsing-now, /our-creation
+    // Skipped (no close page yet): /careers
     const legacyPairs = [
       // Home / contact
       ['/index.php', '/'],
@@ -134,6 +134,8 @@ const nextConfig = {
       // '/shop' itself is handled by src/app/shop/route.ts (maps ?product_cat / ?filter_flavour).
       // Old WordPress pages still in Google's index
       ['/our-creations', '/collections/all-items'],
+      ['/our-creation', '/collections/all-items'],
+      ['/collections/event', '/occasions'],
       ['/logo-cupcakes', '/corporate'],
       ['/cupcakes-for-corporate-events', '/corporate'],
       // Retired collections Google still requests (they rendered as soft 404s)
