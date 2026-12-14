@@ -1,6 +1,10 @@
 import JsonLd from '@/components/SE0/JsonLd'
 import Link from 'next/link'
 import PolicyShell, { PolicySection } from '@/components/policy/PolicyShell'
+import { KITCHEN_CLOSED_THROUGH, melbourneDateISO } from '@/lib/order-closure'
+
+/** Revalidate at least daily so the holiday closure gate flips without a redeploy. */
+export const revalidate = 3600
 
 const sections: PolicySection[] = [
   {
@@ -227,6 +231,25 @@ export default function ShippingPolicyPage() {
     month: 'long',
     year: 'numeric',
   })
+  const showHolidayClosure = melbourneDateISO() <= KITCHEN_CLOSED_THROUGH
+  const renderedSections = sections.map((section) => {
+    if (section.id !== 'delivery-days' || !showHolidayClosure) return section
+    return {
+      ...section,
+      body: (
+        <>
+          {section.body}
+          <p>
+            <strong>Are you open over Christmas and New Year?</strong> No. The Cupcake Desire
+            is closed for the holiday break from 16 December 2026 through 10 January 2027. We
+            cannot bake or deliver on those days, and checkout will not accept orders for them.
+            After the break we return to weekday delivery across Melbourne Metro, generally 9am
+            to 3pm, with every box baked to order.
+          </p>
+        </>
+      ),
+    }
+  })
 
   return (
     <>
@@ -237,7 +260,7 @@ export default function ShippingPolicyPage() {
         titleAccent="Melbourne Metro."
         intro="We bake fresh and deliver across Melbourne Metro. Here's how lead time, delivery days, and fees work for a kitchen that makes everything to order."
         lastUpdated={today}
-        sections={sections}
+        sections={renderedSections}
       />
     </>
   )
