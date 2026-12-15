@@ -242,7 +242,8 @@ export default function BakeProductPage({ product, reviews = [], relatedProducts
   const discount =
     compareAt && compareAt > price ? Math.round(((compareAt - price) / compareAt) * 100) : 0
   const isCakeSliceProduct =
-    /slice/i.test(product.productCategory || '') || /slice/i.test(product.handle || '')
+    (/slice/i.test(product.productCategory || '') || /slice/i.test(product.handle || '')) &&
+    !/corporate/i.test(product.handle || '')
 
   const handleAddToBag = () => {
     if (!activeVariant || !inStock) return
