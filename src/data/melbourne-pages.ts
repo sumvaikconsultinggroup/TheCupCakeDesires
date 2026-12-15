@@ -780,9 +780,9 @@ export const MELBOURNE_PAGES: MelbournePage[] = [
   }),
   page({
     slug: 'cookies-and-cream-cupcakes',
-    title: 'Cookies and Cream Cupcakes Melbourne',
+    title: 'Order Cookies and Cream Cupcakes Online | Melbourne',
     description:
-      'Cookies and cream cupcakes and an Oreo-style round cake, baked to order in Melbourne. Weekday delivery. Recipe notes on the journal.',
+      'Order cookies and cream cupcakes online for Melbourne Metro delivery on weekdays. Made from scratch with no added preservatives. Order by noon for next weekday delivery.',
     eyebrow: 'Flavour',
     heading: 'Cookies and cream cupcakes',
     breadcrumb: 'Cookies and cream',
