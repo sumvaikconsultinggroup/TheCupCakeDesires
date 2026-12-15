@@ -18,7 +18,7 @@ export const FAQ_PAGE_SECTIONS: FaqPageSection[] = [
       {
         question: 'How long do cupcakes last?',
         answer:
-          'Cupcakes usually last 1–2 days at room temperature. Those with cream cheese, whipped cream or custard fillings last 2–3 days in the refrigerator. Frozen cupcakes can maintain their best quality for 2–3 months. Always store cupcakes properly in airtight containers to maintain freshness. Read the <a href="https://thecupcakedesire.com.au/blogs/how-long-can-cupcakes-last" class="font-medium text-cocoa underline underline-offset-4 decoration-rose-accent"><strong>How Long Do Cupcakes Last Blog</strong></a>.',
+          'Cupcakes usually last 1–2 days at room temperature. Those with cream cheese, whipped cream or custard fillings last 2–3 days in the refrigerator. Frozen cupcakes can maintain their best quality for 2–3 months. Always store cupcakes properly in airtight containers to maintain freshness. Read the <a href="https://thecupcakedesire.com.au/blogs/how-long-can-cupcakes-last" class="font-medium text-cocoa underline underline-offset-4 decoration-rose-accent"><strong>How Long Do Cupcakes Last</strong></a> Blog.',
       },
       {
         question: 'How will I know my order has gone through to you?',
