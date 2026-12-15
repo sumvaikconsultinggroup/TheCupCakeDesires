@@ -51,7 +51,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const baseMetadata: Metadata = {
     title: 'Cupcakes Melbourne | Online Cupcake Shop, Baked to Order',
     description:
-      'Online cupcake shop for Melbourne Metro: themed, mini, custom and logo cupcakes, eggless in every flavour. Order by 12 noon for next-weekday delivery.',
+      'Online cupcake shop for Melbourne Metro: themed, mini and custom cupcakes, eggless in every flavour. Order by 12 noon for next-weekday delivery.',
     alternates: {
       canonical: '/',
     },
