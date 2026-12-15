@@ -1,11 +1,13 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { fadeUpMotion, useAllowMotion } from '@/hooks/useAllowMotion'
 import Image from 'next/image'
 import { useState } from 'react'
 import toast from 'react-hot-toast'
 
 export default function Newsletter({ className = '' }: { className?: string }) {
+  const allowMotion = useAllowMotion()
   const [email, setEmail] = useState('')
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -42,10 +44,7 @@ export default function Newsletter({ className = '' }: { className?: string }) {
       <div className="mx-auto grid max-w-[1320px] grid-cols-1 gap-12 px-6 py-20 md:grid-cols-12 md:gap-16 md:px-10 md:py-28">
         {/* Left — image */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          {...fadeUpMotion(allowMotion, { y: 18, duration: 0.6 })}
           className="md:col-span-5"
         >
           <div className="relative aspect-4/5 w-full overflow-hidden rounded-2xl bg-rose-deep/20">
@@ -78,10 +77,7 @@ export default function Newsletter({ className = '' }: { className?: string }) {
 
           <motion.form
             onSubmit={handleSubmit}
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.15 }}
+            {...fadeUpMotion(allowMotion, { y: 12, duration: 0.5, delay: 0.15 })}
             className="mt-9 flex max-w-[520px] flex-col gap-3 sm:flex-row sm:items-center"
           >
             <input
