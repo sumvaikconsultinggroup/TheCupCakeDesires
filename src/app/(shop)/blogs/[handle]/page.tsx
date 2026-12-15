@@ -5,7 +5,7 @@ import AsideSidebarCart from '@/components/aside-sidebar-cart'
 import JsonLd from '@/components/SE0/JsonLd'
 import connectDb from '@/lib/mongodb'
 import { sanitizeCmsHtml } from '@/lib/sanitize-cms-html'
-import { generateArticleSchema, generateBreadcrumbSchema, siteConfig } from '@/lib/seo'
+import { generateArticleSchema, generateBreadcrumbSchema, generateFAQSchema, siteConfig } from '@/lib/seo'
 import { getBlogPostPage, getPublishedBlogBySlug } from '@/lib/storefront-catalog'
 import BlogPost from '@/models/BlogPost'
 import { getKeywordBlog, KEYWORD_BLOGS } from '@/data/keyword-blogs'
@@ -13,6 +13,10 @@ import {
   CORPORATE_GIFTING_POST,
   CORPORATE_GIFTING_SLUG,
 } from '@/data/blog-corporate-gifting-ideas'
+import {
+  WHERE_TO_BUY_GF_FAQ_HEADING,
+  WHERE_TO_BUY_GF_FAQS,
+} from '@/data/blog-where-to-buy-gluten-free-qa'
 import KeywordBlogArticle from '@/components/seo/KeywordBlogArticle'
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
@@ -279,13 +283,23 @@ export default async function BlogPostPage({ params }: PageProps) {
     { name: post.title, url: `${siteConfig.url}/blogs/${handle}` },
   ])
 
+  const isWhereToBuyGf = handle === 'where-to-buy-gluten-free-cupcakes'
+  const whereToBuyGfFaqs = isWhereToBuyGf
+    ? WHERE_TO_BUY_GF_FAQS.map(({ question, answer }) => ({ question, answer }))
+    : undefined
+  const jsonLdData = whereToBuyGfFaqs
+    ? [articleSchema, breadcrumbSchema, generateFAQSchema(whereToBuyGfFaqs)]
+    : [articleSchema, breadcrumbSchema]
+
   return (
     <>
-      <JsonLd data={[articleSchema, breadcrumbSchema]} />
+      <JsonLd data={jsonLdData} />
       <Header />
       <BakeBlogPost
         post={{ ...post, contentHtml } as any}
         related={data.related as any}
+        faqHeading={isWhereToBuyGf ? WHERE_TO_BUY_GF_FAQ_HEADING : undefined}
+        faqs={whereToBuyGfFaqs}
       />
       <Footer />
 

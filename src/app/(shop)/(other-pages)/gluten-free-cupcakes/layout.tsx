@@ -6,7 +6,7 @@ import { Metadata } from 'next'
 export async function generateMetadata(): Promise<Metadata> {
   const pageTitle = 'Gluten Free Cupcakes Melbourne | Cupcake Desire'
   const pageDescription =
-    'Fresh gluten-free cupcakes in Melbourne, customisable for birthdays, events and corporate gifting. Vegan and dairy-free options too. Made in a shared kitchen that also handles nuts, gluten, dairy, eggs, soy and sesame, so not suitable for severe allergies or coeliac disease.'
+    'Fresh gluten-free cupcakes in Melbourne, customisable for birthdays, events and corporate gifting. Vegan and dairy-free options too.'
   const ogDescription =
     'Gluten-free cupcakes baked to order in Melbourne. Custom designs, dietary options, and Melbourne Metro delivery. Made in a shared kitchen that also handles nuts, gluten, dairy, eggs, soy and sesame.'
 
