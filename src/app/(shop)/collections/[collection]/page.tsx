@@ -10,6 +10,7 @@ import {
   halloweenCollectionProductMatch,
   isHalloweenCollectionHandle,
 } from '@/data/halloween-2026'
+import { KITCHEN_CLOSED_THROUGH, melbourneDateISO } from '@/lib/order-closure'
 import { loadCollectionGrid } from '@/lib/collection-products'
 import Header from '@/components/Header/Header'
 import AsideSidebarNavigation from '@/components/aside-sidebar-navigation'
@@ -236,7 +237,14 @@ export default async function CollectionPage({ params }: Props) {
             }
             items={
               curated.faqs?.length
-                ? curated.faqs.map((f) => ({ question: f.question, answer: f.answer }))
+                ? curated.faqs
+                    .filter(
+                      (f) =>
+                        f.question !==
+                          'Can I order Christmas cupcakes for delivery over the holidays?' ||
+                        melbourneDateISO() <= KITCHEN_CLOSED_THROUGH
+                    )
+                    .map((f) => ({ question: f.question, answer: f.answer }))
                 : [
                     ...collectionQuickAnswers(curated.noun, grid.products),
                     ...(curated.extraFaqs || []),
