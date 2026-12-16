@@ -169,6 +169,26 @@ export const COLLECTION_SEO: Record<string, CollectionSeo> = {
         answer:
           'Yes, across Melbourne Metro. We deliver on weekdays, so for weekend occasions choose Friday delivery. Valentine’s Day 2027 is a Sunday, so choose Friday 12 February. Order by 12 noon for next-weekday delivery, generally 9am to 3pm.',
       },
+      {
+        question: 'What comes in a Valentine’s Day cupcake box?',
+        answer:
+          'Our Valentine’s Day box holds 12 hand frosted cupcakes in assorted flavours, finished with heart toppers, for $66 AUD including GST. Every box is baked to order. For a bigger group, add a [mini cupcake box of 24](/products/mini-cupcake-box-24) for $70, or use our [build your own box](/cupcake-builder) to choose every flavour.',
+      },
+      {
+        question: 'Can I add a message or a photo to Valentine’s cupcakes?',
+        answer:
+          'Yes. Our build your own box lets you choose every flavour and add a message. For something more personal, our [custom picture cupcakes](/products/box-of-12-custom-pic-cupcakes) print your photos on edible discs and mix them across the box, from $66 to $84 depending on the option, in AUD including GST. You upload the pictures when you order.',
+      },
+      {
+        question: 'Can you deliver Valentine’s cupcakes to an office?',
+        answer:
+          'Yes. We hand deliver to a door or a desk across Melbourne Metro on weekdays, generally between 9am and 3pm, so we cannot promise an exact time. Delivery is $0 to $20 by suburb and free over $100. Valentine’s Day 2027 falls on a Sunday, so book a desk delivery for Friday 12 February.',
+      },
+      {
+        question: 'Are there eggless, vegan or gluten free Valentine’s cupcakes?',
+        answer:
+          'Every flavour has an eggless alternative. For vegan, choose our vegan box of 12 or vegan chocolate vanilla cupcakes; for gluten free, the gluten free box of 12 or gluten free red velvet. All are made in a shared kitchen handling nuts, gluten, dairy, eggs, soy and sesame, so they are not suitable for severe allergies or coeliac disease.',
+      },
     ],
   },
   'i-love-u-cupcakes': occasion(
@@ -411,13 +431,37 @@ export const COLLECTION_SEO: Record<string, CollectionSeo> = {
     'Diwali cupcakes for the festival of lights',
     'Celebrate the festival of lights with Diwali cupcakes, and because every flavour has an eggless alternative, they suit every guest at the table.'
   ),
-  'australia-day-cupcakes': occasion(
-    'Australia Day cupcakes',
-    'Australia Day Cupcakes Melbourne',
-    'Australia Day cupcakes baked to order and delivered across Melbourne, with themed boxes of 12, minis and custom boxes. Eggless & vegan options.',
-    'Australia Day cupcakes for the barbie',
-    'Have the mates around and bring out the Australia Day cupcakes.'
-  ),
+  'australia-day-cupcakes': {
+    ...occasion(
+      'Australia Day cupcakes',
+      'Australia Day Cupcakes Melbourne',
+      'Australia Day cupcakes baked to order and delivered across Melbourne, with themed boxes of 12, minis and custom boxes. Eggless & vegan options.',
+      'Australia Day cupcakes for the barbie',
+      'Have the mates around and bring out the Australia Day cupcakes.'
+    ),
+    extraFaqs: [
+      {
+        question: 'Can you deliver Australia Day cupcakes on 26 January?',
+        answer:
+          "Australia Day 2027 falls on Tuesday 26 January, a public holiday, and we don't deliver on public holidays, so choose Monday 25 January delivery. Order by 12 noon on Friday 22 January for Monday delivery, generally arriving between 9am and 3pm across Melbourne Metro. Outside Metro is by quote.",
+      },
+      {
+        question: 'What comes in an Australia Day cupcake box?',
+        answer:
+          'Our Australia Day box holds 12 cupcakes in assorted flavours, hand frosted with soft buttercream and finished with green and gold Australia Day decorations, for $66 AUD including GST. Every box is baked to order. For a bigger crowd, add a [Mini Cupcake Box of 24](/products/mini-cupcake-box-24) for $70 or fill a [build your own box](/cupcake-builder).',
+      },
+      {
+        question: 'How many cupcakes do I need for an Australia Day barbecue?',
+        answer:
+          'Count about one cupcake per guest and round up to the next box. A box of 12 suits a small backyard barbecue, and two or three boxes cover a bigger gathering. Orders over $100 get [free delivery](/shipping-policy) across Melbourne Metro.',
+      },
+      {
+        question: 'Can you deliver Australia Day cupcakes to the office?',
+        answer:
+          'Yes. We hand deliver to workplaces and homes across Melbourne Metro on weekdays, including the CBD, generally between 9am and 3pm. A Monday 25 January delivery suits a team morning tea before the public holiday. For logo cupcakes and larger team orders, see our [corporate cupcakes page](/corporate).',
+      },
+    ],
+  },
   'sorry-cupcakes': occasion(
     'sorry cupcakes',
     'Sorry Cupcakes Delivered in Melbourne',
