@@ -287,7 +287,10 @@ async function main() {
   assert.equal(eight.length, 8)
   for (const post of eight) {
     assert.equal(post.publishedAt, '2026-10-07')
-    assert.equal(post.updatedAt, '2026-10-20')
+    assert.equal(
+      post.updatedAt,
+      post.slug === 'how-to-make-a-smash-cake' ? '2026-12-08' : '2026-10-20',
+    )
   }
   assert.equal(STOREFRONT_PAGE_DEFINITIONS.find((p) => p.path === '/cupcake-builder')?.lastModified, '2026-11-12')
   assert.equal(STOREFRONT_PAGE_DEFINITIONS.find((p) => p.path === '/bday-party')?.lastModified, '2026-10-26')
