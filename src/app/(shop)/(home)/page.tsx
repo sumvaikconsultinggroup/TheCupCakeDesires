@@ -13,6 +13,7 @@ import JsonLd from '@/components/SE0/JsonLd'
 import BestSellers from '@/components/HomePage/BestSellers'
 import FlashDeals from '@/components/HomePage/FlashDeals'
 import HomeHero from '@/components/HomePage/HomeHero'
+import HolidayClosureNotice from '@/components/HomePage/HolidayClosureNotice'
 import { DEFAULT_HERO_SLIDES, type HeroSlide } from '@/data/hero-defaults'
 import NewArrivals from '@/components/HomePage/NewArrivals'
 import CorporateGiftingShowcase from '@/components/HomePage/CorporateGiftingShowcase'
@@ -220,6 +221,8 @@ export default async function PageHome() {
   return (
     <div className="nc-PageHome bg-ivory text-cocoa">
       <JsonLd data={faqSchema || undefined} />
+
+      <HolidayClosureNotice />
 
       {heroSettings?.enabled !== false && (
         <HomeHero

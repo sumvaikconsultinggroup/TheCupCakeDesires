@@ -227,7 +227,7 @@ export const COLLECTION_SEO: Record<string, CollectionSeo> = {
       {
         question: 'Can I order Christmas cupcakes for delivery over the holidays?',
         answer:
-          'No. Our kitchen is closed for the holiday break from 16 December 2026 through 10 January 2027, so we cannot bake or deliver on those days and checkout will not accept them. That includes Christmas Day and New Year. Weekday delivery across Melbourne Metro starts again after 10 January 2027.',
+          'No. Our kitchen is closed for the holiday break from 16 December 2026 through 10 January 2027, so we cannot bake or deliver on those days, and checkout takes no orders during the break, including orders for a later date. You can order again from Monday 11 January 2027, for weekday delivery across Melbourne Metro.',
       },
       {
         question: 'How much are Christmas cupcakes?',

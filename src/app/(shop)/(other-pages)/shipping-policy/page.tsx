@@ -242,9 +242,9 @@ export default function ShippingPolicyPage() {
           <p>
             <strong>Are you open over Christmas and New Year?</strong> No. The Cupcake Desire
             is closed for the holiday break from 16 December 2026 through 10 January 2027. We
-            cannot bake or deliver on those days, and checkout will not accept orders for them.
-            After the break we return to weekday delivery across Melbourne Metro, generally 9am
-            to 3pm, with every box baked to order.
+            cannot bake or deliver on those days, and checkout takes no orders during the break,
+            including orders for a later date. You can order again from Monday 11 January 2027,
+            for weekday delivery across Melbourne Metro, generally 9am to 3pm.
           </p>
         </>
       ),
