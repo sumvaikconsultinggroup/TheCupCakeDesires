@@ -48,6 +48,7 @@ export async function buildCollectionMetadata(
   // CMS may save a short description; fall back to curated/hardcoded so a short
   // admin blurb never 500s a cold ISR regeneration.
   const rawDescription = pickMetaDescription(
+    curated?.metaDescription,
     collection?.seo?.description,
     collection?.description,
     curated?.description,
