@@ -13,6 +13,7 @@ import {
 import { KITCHEN_CLOSED_THROUGH, melbourneDateISO } from '@/lib/order-closure'
 import { loadCollectionGrid } from '@/lib/collection-products'
 import Header from '@/components/Header/Header'
+import HolidayClosureNotice from '@/components/HomePage/HolidayClosureNotice'
 import AsideSidebarNavigation from '@/components/aside-sidebar-navigation'
 import AsideSidebarCart from '@/components/aside-sidebar-cart'
 import CollectionPageClient from '@/components/colllection/CollectionPageClient'
@@ -179,6 +180,7 @@ export default async function CollectionPage({ params }: Props) {
     <>
       <JsonLd data={[breadcrumbSchema, collectionPageSchema]} />
       <Header />
+      <HolidayClosureNotice />
       <CollectionPageClient
         collection={collection}
         initialProducts={grid.products}

@@ -1,6 +1,7 @@
 import Footer from '@/components/Footer'
 import { DEFAULT_OG_IMAGE } from '@/lib/site-url'
 import Header from '@/components/Header/Header'
+import HolidayClosureNotice from '@/components/HomePage/HolidayClosureNotice'
 import AsideSidebarNavigation from '@/components/aside-sidebar-navigation'
 import AsideSidebarCart from '@/components/aside-sidebar-cart'
 import JsonLd from '@/components/SE0/JsonLd'
@@ -167,6 +168,7 @@ export default async function BlogPage() {
     <>
       <JsonLd data={[breadcrumbSchema, blogListSchema]} />
       <Header />
+      <HolidayClosureNotice />
       <BakeBlogList
         initialPosts={posts as any}
         categories={categories as any}
