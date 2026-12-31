@@ -1,5 +1,6 @@
 import Footer from '@/components/Footer'
 import Header from '@/components/Header/Header'
+import HolidayClosureNotice from '@/components/HomePage/HolidayClosureNotice'
 import AsideSidebarNavigation from '@/components/aside-sidebar-navigation'
 import AsideSidebarCart from '@/components/aside-sidebar-cart'
 import JsonLd from '@/components/SE0/JsonLd'
@@ -198,6 +199,7 @@ export default async function BlogPostPage({ params }: PageProps) {
       <>
         <JsonLd data={[articleSchema, breadcrumbSchema]} />
         <Header />
+        <HolidayClosureNotice />
         <KeywordBlogArticle slug={handle} />
         <Footer />
         <AsideSidebarNavigation />
@@ -227,6 +229,7 @@ export default async function BlogPostPage({ params }: PageProps) {
       <>
         <JsonLd data={[articleSchema, breadcrumbSchema]} />
         <Header />
+        <HolidayClosureNotice />
         <BakeBlogPost
           post={
             {
@@ -283,6 +286,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     <>
       <JsonLd data={[articleSchema, breadcrumbSchema]} />
       <Header />
+      <HolidayClosureNotice />
       <BakeBlogPost
         post={{ ...post, contentHtml } as any}
         related={data.related as any}

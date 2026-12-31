@@ -1,9 +1,9 @@
 import { isKitchenClosedDate, melbourneDateISO } from '@/lib/order-closure'
 
 /**
- * Home page notice for the holiday break. Checkout refuses every order while today
- * (Melbourne) is a closed date, so the notice uses the same check and goes away by
- * itself the day after. The home page revalidates every 5 minutes.
+ * Holiday break notice, shown under the header on shop pages. Checkout refuses every
+ * order while today (Melbourne) is a closed date, so the notice uses the same check and
+ * goes away by itself the day after. Every page that shows it must revalidate.
  */
 export default function HolidayClosureNotice() {
   if (!isKitchenClosedDate(melbourneDateISO())) return null

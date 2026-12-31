@@ -3,6 +3,7 @@ import { categoryHref } from '@/lib/category-href'
 import { buildProductFaq } from '@/lib/product-faq'
 import { enrichProductSeo, exploreLinks } from '@/lib/product-copy'
 import Header from '@/components/Header/Header'
+import HolidayClosureNotice from '@/components/HomePage/HolidayClosureNotice'
 import AsideSidebarNavigation from '@/components/aside-sidebar-navigation'
 import AsideSidebarCart from '@/components/aside-sidebar-cart'
 import BakeProductPage from '@/components/product/BakeProductPage'
@@ -205,6 +206,7 @@ export default async function ProductPage({ params }: Props) {
       {/* SEO JSON-LD Structured Data */}
       <JsonLd data={[productSchema, breadcrumbSchema, faqSchema]} />
       <Header />
+      <HolidayClosureNotice />
       <BakeProductPage
         product={{ ...serializedProduct, faq: faqData } as any}
         reviews={serializedReviews as any}

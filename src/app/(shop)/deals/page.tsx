@@ -1,5 +1,6 @@
 import Footer from '@/components/Footer'
 import Header from '@/components/Header/Header'
+import HolidayClosureNotice from '@/components/HomePage/HolidayClosureNotice'
 import AsideSidebarNavigation from '@/components/aside-sidebar-navigation'
 import AsideSidebarCart from '@/components/aside-sidebar-cart'
 import JsonLd from '@/components/SE0/JsonLd'
@@ -75,6 +76,7 @@ export default async function DealsPage() {
     <>
       <JsonLd data={[breadcrumbSchema, dealsPageSchema]} />
       <Header />
+      <HolidayClosureNotice />
 
       <section className="bg-ivory py-16 md:py-24">
         <div className="mx-auto max-w-[1320px] px-6 md:px-10">
