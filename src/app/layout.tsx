@@ -7,7 +7,7 @@ import { getMetadataBase, absoluteUrl } from '@/lib/site-url'
 import { Metadata } from 'next'
 import { Antonio, Caveat, Fraunces, Inter, JetBrains_Mono, Poppins, Roboto } from 'next/font/google'
 import Script from 'next/script'
-import { GA4_ID, GA4_PRIVACY_SNIPPET } from '@/lib/analytics'
+import { GA4_TAG_ID, GA4_PRIVACY_SNIPPET } from '@/lib/analytics'
 import { GOOGLE_ADS_ID } from '@/lib/purchase-tracking'
 import GlobalClient from './GlobalClient'
 
@@ -183,7 +183,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </Script>
         <Script
           async
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`}
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA4_TAG_ID}`}
           strategy="afterInteractive"
         />
         <Script id="google-analytics" strategy="afterInteractive">
@@ -193,7 +193,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             gtag('js', new Date());
 ${GA4_PRIVACY_SNIPPET}
 
-            gtag('config', '${GA4_ID}');${GOOGLE_ADS_ID ? `
+            gtag('config', '${GA4_TAG_ID}');${GOOGLE_ADS_ID ? `
             gtag('config', '${GOOGLE_ADS_ID}');` : ''}
           `}
         </Script>

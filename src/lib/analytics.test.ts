@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
-import { GA4_ID, GA4_PRIVACY_SNIPPET, isPrivatePath } from './analytics'
+import { readFileSync } from 'node:fs'
+import { GA4_ID, GA4_PRIVACY_SNIPPET, GA4_TAG_ID, isPrivatePath } from './analytics'
 
 const priv = ['/admin', '/admin/orders', '/my-order/abc', '/review/abc', '/orders', '/orders/12', '/account', '/account-billing']
 const pub = ['/', '/order-successful', '/products/x', '/checkout', '/reviews', '/track-order', '/blogs/orders', '/administration']
@@ -29,4 +30,11 @@ assert.equal(a.seen[0], true) // already off before the address changes
 a.hist.pushState(null, '', '/products/x')
 assert.equal(a.seen[1], false)
 assert.equal(run('/admin/orders').win[a.key], true)
+
+// GA4_ID has no script of its own (404), so the layout must load and configure the tag ID.
+const layout = readFileSync('src/app/layout.tsx', 'utf8')
+assert.notEqual(GA4_TAG_ID, GA4_ID)
+assert.ok(layout.includes('gtag/js?id=${GA4_TAG_ID}'))
+assert.ok(layout.includes("gtag('config', '${GA4_TAG_ID}')"))
+assert.ok(!layout.includes('${GA4_ID}'))
 console.log('analytics: ok')
