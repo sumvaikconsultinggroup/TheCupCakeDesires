@@ -13,6 +13,8 @@ export interface CollectionSeo {
   title: string
   /** Meta description, ≤ 160 characters. */
   description: string
+  /** Set only when the admin's saved text is wrong: replaces it in the search description. */
+  metaDescription?: string
   /** Heading for the intro block, e.g. "Birthday cupcakes, delivered across Melbourne". */
   heading: string
   intro: string[]
@@ -163,6 +165,11 @@ export const COLLECTION_SEO: Record<string, CollectionSeo> = {
       "Valentine's Day cupcakes, delivered",
       'Say it with heart-topped cupcakes, delivered to their door or desk across Melbourne Metro. We deliver on weekdays, so for weekend occasions choose Friday delivery.'
     ),
+    // The admin's description for this collection promises same-day delivery, which the shop does not offer.
+    metaDescription:
+      "Heart-topped Valentine's Day cupcakes, baked to order and hand-delivered across Melbourne on weekdays. Boxes of 12 and minis. Order by noon for next weekday.",
+    tagline:
+      'Rose petal, raspberry and dark chocolate cupcakes wrapped in a love-letter box, hand-delivered across Melbourne Metro on weekdays.',
     extraFaqs: [
       {
         question: 'Can you deliver Valentine’s Day cupcakes?',
