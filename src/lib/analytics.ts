@@ -2,6 +2,14 @@
 export const GA4_ID = 'G-92H6MSX00Q'
 
 /**
+ * The Google tag that carries GA4_ID, and nothing else (Tag Manager container
+ * GTM-5CQTSF5R, "The Cupcake Desire Analytics"). Google serves no script under
+ * GA4_ID itself: gtag/js?id=G-92H6MSX00Q returns 404. So load and configure this
+ * ID, and send events to GA4_ID.
+ */
+export const GA4_TAG_ID = 'G-ATQDJ7NTDZ'
+
+/**
  * Pages that must not reach GA4: the admin, customer accounts, and pages whose
  * address holds a customer's private order or review link.
  * Kept as a string because it is also used inside the inline tag script.
