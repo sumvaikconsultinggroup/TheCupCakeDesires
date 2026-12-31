@@ -5,7 +5,7 @@
  *  - GTM (GTM-NFS6S4XF) as a GA4-ecommerce `dataLayer` event, so a Google Ads
  *    "Purchase - Online Order" conversion tag can fire on Custom Event = purchase
  *    and read ecommerce.value / ecommerce.transaction_id / ecommerce.currency.
- *  - GA4 (G-XDGY2JLJST) via gtag, so the purchase key event can be imported into
+ *  - GA4 (GA4_ID in ./analytics) via gtag, so the purchase key event can be imported into
  *    Google Ads if preferred.
  *  - Google Ads (AW-17516368707) directly via gtag once
  *    NEXT_PUBLIC_GOOGLE_ADS_PURCHASE_LABEL is set.

@@ -18,11 +18,13 @@
  *          />
  *        }
  *
- * The site already loads gtag with AW-17516368707 and G-XDGY2JLJST, so nothing else needs installing.
+ * The site already loads gtag with AW-17516368707 and the GA4 tag from @/lib/analytics, so nothing else needs installing.
  * transaction_id stops the same order being counted twice if the page is refreshed.
  */
 
 import { useEffect } from 'react'
+
+import { GA4_ID } from '@/lib/analytics'
 
 declare global {
   interface Window {
@@ -54,7 +56,7 @@ export default function PurchaseConversion({ orderId, total, currency = 'AUD' }:
 
     // GA4 purchase event (same order, same value)
     window.gtag('event', 'purchase', {
-      send_to: 'G-XDGY2JLJST',
+      send_to: GA4_ID,
       transaction_id: orderId,
       value: total,
       currency,
