@@ -225,6 +225,11 @@ export const COLLECTION_SEO: Record<string, CollectionSeo> = {
     ],
     faqs: [
       {
+        question: 'Can I order Christmas cupcakes for delivery over the holidays?',
+        answer:
+          'No. Our kitchen is closed for the holiday break from 16 December 2026 through 10 January 2027, so we cannot bake or deliver on those days, and checkout takes no orders during the break, including orders for a later date. You can order again from Monday 11 January 2027, for weekday delivery across Melbourne Metro.',
+      },
+      {
         question: 'How much are Christmas cupcakes?',
         answer:
           'A themed box of 12 Christmas cupcakes is $66. Other boxes in this collection are $70. Single-flavour cupcakes are $5 each (minimum 3). All prices in AUD, including GST.',
