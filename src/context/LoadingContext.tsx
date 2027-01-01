@@ -1,6 +1,5 @@
 'use client'
 
-import { isBrowserCrawler } from '@/lib/crawler-ua'
 import { createContext, useCallback, useContext, useMemo, useState } from 'react'
 
 type LoadingContextValue = {
@@ -11,9 +10,9 @@ type LoadingContextValue = {
 const LoadingContext = createContext<LoadingContextValue | null>(null)
 
 export function LoadingProvider({ children }: { children: React.ReactNode }) {
-  // Skip the brand intro for SEO crawlers so JS-rendered crawls aren't stuck
-  // behind the full-screen overlay.
-  const [introComplete, setIntroComplete] = useState(() => isBrowserCrawler())
+  // Start incomplete so IntroLoader can mount after hydration; the loader itself
+  // returns null during SSR so the cream curtain never appears in raw HTML.
+  const [introComplete, setIntroComplete] = useState(false)
 
   const completeIntro = useCallback(() => {
     setIntroComplete(true)

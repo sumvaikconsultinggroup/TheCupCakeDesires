@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { fadeUpMotion, useAllowMotion } from '@/hooks/useAllowMotion'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -58,6 +59,7 @@ const credentials = [
 ]
 
 export default function OurStory() {
+  const allowMotion = useAllowMotion()
   return (
     <section className="bg-cream py-16 md:py-24">
       <div className="mx-auto max-w-[1320px] px-6 md:px-10">
@@ -65,10 +67,7 @@ export default function OurStory() {
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-16 lg:gap-20">
           {/* Image collage */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            {...fadeUpMotion(allowMotion, { y: 18, duration: 0.6 })}
             className="relative md:col-span-6"
           >
             {/* Primary tall image */}
@@ -158,10 +157,7 @@ export default function OurStory() {
               return (
                 <motion.div
                   key={f.title}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.45, delay: i * 0.08 }}
+                  {...fadeUpMotion(allowMotion, { y: 16, duration: 0.45, delay: i * 0.08 })}
                   className="group relative overflow-hidden rounded-2xl border border-line bg-ivory p-8 transition-all duration-300 hover:border-rose-accent hover:-translate-y-1 hover:shadow-[0_20px_50px_-25px_rgba(46,31,21,0.25)]"
                 >
                   {/* Number watermark */}
@@ -187,10 +183,7 @@ export default function OurStory() {
 
         {/* ─── BOTTOM: credentials / stats strip ─── */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+          {...fadeUpMotion(allowMotion, { y: 16, duration: 0.5 })}
           className="mt-20 grid grid-cols-2 gap-x-6 gap-y-10 rounded-2xl border border-line bg-ivory px-8 py-10 md:mt-24 md:grid-cols-3 md:gap-12 md:px-12 md:py-12"
         >
           {credentials.map((c) => (

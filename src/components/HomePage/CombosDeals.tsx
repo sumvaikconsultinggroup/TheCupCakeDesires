@@ -3,6 +3,7 @@
 import { useAside } from '@/components/aside/aside'
 import { useCart } from '@/components/useCartStore'
 import { motion } from 'framer-motion'
+import { fadeUpMotion, useAllowMotion } from '@/hooks/useAllowMotion'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
@@ -42,6 +43,7 @@ interface Combo {
 }
 
 export default function CombosDeals() {
+  const allowMotion = useAllowMotion()
   const { addMultipleToCart } = useCart()
   const { open: openAside } = useAside()
   const [combos, setCombos] = useState<Combo[]>([])
@@ -108,10 +110,7 @@ export default function CombosDeals() {
         {active.slice(0, 6).map((combo, i) => (
           <motion.div
             key={combo._id}
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: Math.min(i * 0.06, 0.3) }}
+            {...fadeUpMotion(allowMotion, { y: 18, duration: 0.5, delay: Math.min(i * 0.06, 0.3) })}
           >
             <div className="bake-card bake-img-zoom relative">
               <Link href={`/combos/${combo.handle}`}>

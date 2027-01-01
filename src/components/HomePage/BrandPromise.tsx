@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { fadeUpMotion, useAllowMotion } from '@/hooks/useAllowMotion'
 import { Truck, Shield, RotateCcw, Award, HeartHandshake, Leaf } from 'lucide-react'
 
 const promises = [
@@ -49,6 +50,7 @@ const promises = [
 ]
 
 export default function BrandPromise() {
+  const allowMotion = useAllowMotion()
   return (
     <section className="py-8 bg-neutral-900 dark:bg-black">
       <div className="container mx-auto px-4">
@@ -56,10 +58,7 @@ export default function BrandPromise() {
           {promises.map((promise, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.05 }}
+              {...fadeUpMotion(allowMotion, { y: 10, delay: index * 0.05 })}
               className="flex flex-col items-center text-center p-4"
             >
               <div className={`flex h-12 w-12 items-center justify-center rounded-full ${promise.bg} mb-3`}>

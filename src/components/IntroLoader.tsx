@@ -2,32 +2,47 @@
 
 import { isBrowserCrawler } from '@/lib/crawler-ua'
 import gsap from 'gsap'
-import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 
 type IntroLoaderProps = {
   onComplete?: () => void
 }
 
-/** Paths where the brand splash would hide ATF LCP text until hydration + GSAP. */
-const SKIP_INTRO_PATHS = new Set(['/bday-party'])
-
 /**
- * Brand splash — no "Loading" animation.
- * Opens on the rose ribbon + wordmark, holds briefly, then wipes away.
+ * Brand splash — mounted only after hydration so SSR / no-JS HTML never
+ * includes the fixed cream curtain (GSC soft-404 blank screenshots).
  */
 export default function IntroLoader({ onComplete }: IntroLoaderProps) {
-  const pathname = usePathname()
-  const skipIntro = isBrowserCrawler() || SKIP_INTRO_PATHS.has(pathname || '')
   const introRef = useRef<HTMLDivElement>(null)
   const onCompleteRef = useRef(onComplete)
   onCompleteRef.current = onComplete
-  const [done, setDone] = useState(() => skipIntro)
+  // false on server + first client paint → React emits no splash markup in SSR.
+  const [mounted, setMounted] = useState(false)
+  const [done, setDone] = useState(false)
+  const finishedRef = useRef(false)
+
+  const finish = () => {
+    if (finishedRef.current) return
+    finishedRef.current = true
+    document.body.style.overflow = ''
+    onCompleteRef.current?.()
+    setDone(true)
+  }
 
   useEffect(() => {
-    if (skipIntro) {
-      onCompleteRef.current?.()
-      setDone(true)
+    setMounted(true)
+  }, [])
+
+  useEffect(() => {
+    if (!mounted || done) return
+
+    if (isBrowserCrawler()) {
+      finish()
+      return
+    }
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      finish()
       return
     }
 
@@ -40,8 +55,7 @@ export default function IntroLoader({ onComplete }: IntroLoaderProps) {
     const tl = gsap.timeline({
       onComplete: () => {
         document.body.style.overflow = prevOverflow
-        onCompleteRef.current?.()
-        setDone(true)
+        finish()
       },
     })
 
@@ -53,9 +67,12 @@ export default function IntroLoader({ onComplete }: IntroLoaderProps) {
       tl.kill()
       document.body.style.overflow = prevOverflow
     }
-  }, [skipIntro])
+    // finish is stable via refs
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mounted, done])
 
-  if (done) return null
+  // SSR + pre-hydration + finished: nothing in the HTML tree.
+  if (!mounted || done) return null
 
   return (
     <div
@@ -65,7 +82,6 @@ export default function IntroLoader({ onComplete }: IntroLoaderProps) {
       className="fixed inset-0 z-100001 flex flex-col items-center justify-center overflow-hidden bg-cream text-cocoa"
       style={{ transformOrigin: 'top center', willChange: 'transform' }}
     >
-      {/* Rose ribbon — visible immediately (no Loading text) */}
       <div
         className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center justify-center gap-5 overflow-hidden"
         style={{
