@@ -3,7 +3,64 @@
 import { motion } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+
+/**
+ * SSR-safe motion gate (same pattern as PR #144 and the GF visibility patch,
+ * inlined so this file does not depend on those landing first).
+ * Motion is off on the server, on the first client paint and for reduced-motion
+ * users, so Framer never streams style="opacity:0" into the server HTML.
+ */
+function useAllowMotion(): boolean {
+  const [allow, setAllow] = useState(false)
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const sync = () => setAllow(!mq.matches)
+    sync()
+    mq.addEventListener('change', sync)
+    return () => mq.removeEventListener('change', sync)
+  }, [])
+  return allow
+}
+
+function fadeInMotion(
+  allowMotion: boolean,
+  opts?: { y?: number; duration?: number; delay?: number }
+) {
+  if (!allowMotion) return { initial: false as const, animate: { opacity: 1, y: 0 } }
+  return {
+    initial: { opacity: 0, y: opts?.y ?? 10 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: opts?.duration ?? 0.55, delay: opts?.delay ?? 0 },
+  }
+}
+
+function fadeInViewMotion(
+  allowMotion: boolean,
+  opts?: { x?: number; y?: number; delay?: number; duration?: number }
+) {
+  if (!allowMotion) return { initial: false as const }
+  const initial: { opacity: number; x?: number; y?: number } = { opacity: 0 }
+  const visible: { opacity: number; x?: number; y?: number } = { opacity: 1 }
+  if (opts?.x !== undefined) {
+    initial.x = opts.x
+    visible.x = 0
+  }
+  if (opts?.y !== undefined) {
+    initial.y = opts.y
+    visible.y = 0
+  }
+  if (opts?.x === undefined && opts?.y === undefined) {
+    initial.y = 12
+    visible.y = 0
+  }
+  return {
+    initial,
+    whileInView: visible,
+    viewport: { once: true as const },
+    transition: { duration: opts?.duration ?? 0.45, delay: opts?.delay ?? 0 },
+  }
+}
 
 interface BlogPost {
   _id: string
@@ -103,12 +160,14 @@ function CoverImage({
 }
 
 function PostCard({ post, index }: { post: BlogPost; index: number }) {
+  const allowMotion = useAllowMotion()
   return (
     <motion.article
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.45, delay: Math.min(index * 0.05, 0.3) }}
+      {...fadeInViewMotion(allowMotion, {
+        y: 16,
+        delay: Math.min(index * 0.05, 0.3),
+        duration: 0.45,
+      })}
       className="group"
     >
       <Link href={`/blogs/${post.slug}`} className="block">
@@ -145,6 +204,7 @@ export default function BakeBlogList({
   categories = [],
   featuredPosts = [],
 }: Props) {
+  const allowMotion = useAllowMotion()
   const [activeCat, setActiveCat] = useState<string>('All')
 
   const allCategories = useMemo(() => {
@@ -171,27 +231,21 @@ export default function BakeBlogList({
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-16 md:items-end">
             <div className="md:col-span-8">
               <motion.p
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
+                {...fadeInMotion(allowMotion, { y: 8, duration: 0.5 })}
                 className="bake-eyebrow"
               >
                 <span className="inline-block h-px w-8 align-middle bg-rose-accent mr-3" />
                 Stories from the kitchen
               </motion.p>
               <motion.h1
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.06 }}
+                {...fadeInMotion(allowMotion, { y: 14, duration: 0.6, delay: 0.06 })}
                 className="bake-display-xl mt-6 max-w-[20ch]"
               >
                 Notes, recipes,{' '}
                 <span className="bake-display-italic text-rose-accent">small joys.</span>
               </motion.h1>
               <motion.p
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.12 }}
+                {...fadeInMotion(allowMotion, { y: 10, duration: 0.6, delay: 0.12 })}
                 className="bake-body-lg mt-6 max-w-[58ch]"
               >
                 Behind every box of cupcakes is a recipe we tested twelve times, a Tuesday morning
@@ -233,10 +287,7 @@ export default function BakeBlogList({
         <section className="bg-ivory py-16 md:py-20">
           <div className="mx-auto max-w-[1320px] px-6 md:px-10">
             <motion.article
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              {...fadeInViewMotion(allowMotion, { y: 16, duration: 0.6 })}
               className="group grid grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-16"
             >
               <Link

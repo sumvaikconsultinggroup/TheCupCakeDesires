@@ -1,6 +1,65 @@
 'use client'
 
 import { motion } from 'framer-motion'
+
+import { useEffect, useState } from 'react'
+
+/**
+ * SSR-safe motion gate (same pattern as PR #144 and the GF visibility patch,
+ * inlined so this file does not depend on those landing first).
+ * Motion is off on the server, on the first client paint and for reduced-motion
+ * users, so Framer never streams style="opacity:0" into the server HTML.
+ */
+function useAllowMotion(): boolean {
+  const [allow, setAllow] = useState(false)
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const sync = () => setAllow(!mq.matches)
+    sync()
+    mq.addEventListener('change', sync)
+    return () => mq.removeEventListener('change', sync)
+  }, [])
+  return allow
+}
+
+function fadeInMotion(
+  allowMotion: boolean,
+  opts?: { y?: number; duration?: number; delay?: number }
+) {
+  if (!allowMotion) return { initial: false as const, animate: { opacity: 1, y: 0 } }
+  return {
+    initial: { opacity: 0, y: opts?.y ?? 10 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: opts?.duration ?? 0.55, delay: opts?.delay ?? 0 },
+  }
+}
+
+function fadeInViewMotion(
+  allowMotion: boolean,
+  opts?: { x?: number; y?: number; delay?: number; duration?: number }
+) {
+  if (!allowMotion) return { initial: false as const }
+  const initial: { opacity: number; x?: number; y?: number } = { opacity: 0 }
+  const visible: { opacity: number; x?: number; y?: number } = { opacity: 1 }
+  if (opts?.x !== undefined) {
+    initial.x = opts.x
+    visible.x = 0
+  }
+  if (opts?.y !== undefined) {
+    initial.y = opts.y
+    visible.y = 0
+  }
+  if (opts?.x === undefined && opts?.y === undefined) {
+    initial.y = 12
+    visible.y = 0
+  }
+  return {
+    initial,
+    whileInView: visible,
+    viewport: { once: true as const },
+    transition: { duration: opts?.duration ?? 0.45, delay: opts?.delay ?? 0 },
+  }
+}
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -75,6 +134,7 @@ const noGo = [
 /* ─────────────────── Page ─────────────────── */
 
 export default function AboutUsPage() {
+  const allowMotion = useAllowMotion()
   return (
     <main className="bake-canvas">
       {/* ─── HERO — full-bleed about-1 with cream → rose gradient ─── */}
@@ -98,9 +158,7 @@ export default function AboutUsPage() {
 
         <div className="relative mx-auto flex min-h-[78vh] max-w-[1320px] items-end px-6 py-16 md:min-h-[88vh] md:items-center md:px-10 md:py-24">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65 }}
+            {...fadeInMotion(allowMotion, { y: 16, duration: 0.65 })}
             className="max-w-136"
           >
             <p className="bake-eyebrow">
@@ -163,10 +221,7 @@ export default function AboutUsPage() {
           </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            {...fadeInViewMotion(allowMotion, { y: 16, duration: 0.6 })}
             className="md:col-span-7"
           >
             <div className="relative aspect-4/3 overflow-hidden rounded-3xl shadow-[0_30px_80px_-40px_rgba(46,31,21,0.35)]">
@@ -249,10 +304,7 @@ export default function AboutUsPage() {
       <section className="bg-ivory pb-16 md:pb-24">
         <div className="mx-auto max-w-[1320px] px-6 md:px-10">
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
+            {...fadeInViewMotion(allowMotion, { y: 24, duration: 0.7 })}
             className="relative aspect-16/9 w-full overflow-hidden rounded-[28px] bg-cream-deep md:aspect-[21/9]"
           >
             <Image
@@ -291,10 +343,7 @@ export default function AboutUsPage() {
             {values.map((v, i) => (
               <motion.li
                 key={v.name}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.08 }}
+                {...fadeInViewMotion(allowMotion, { y: 14, delay: i * 0.08, duration: 0.5 })}
                 className="border-t border-line pt-8"
               >
                 <div className="flex items-baseline gap-4">
@@ -348,10 +397,11 @@ export default function AboutUsPage() {
             {dayInKitchen.map((d, i) => (
               <motion.li
                 key={d.time}
-                initial={{ opacity: 0, x: -14 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: Math.min(i * 0.06, 0.3) }}
+                {...fadeInViewMotion(allowMotion, {
+                  x: -14,
+                  delay: Math.min(i * 0.06, 0.3),
+                  duration: 0.5,
+                })}
                 className="grid grid-cols-1 gap-2 md:grid-cols-12 md:gap-8"
               >
                 <div className="md:col-span-3 md:flex md:items-start md:gap-4">
@@ -401,10 +451,7 @@ export default function AboutUsPage() {
               {noGo.map((n, i) => (
                 <motion.li
                   key={n}
-                  initial={{ opacity: 0, x: 10 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.45, delay: i * 0.06 }}
+                  {...fadeInViewMotion(allowMotion, { x: 10, delay: i * 0.06, duration: 0.45 })}
                   className="flex items-start gap-5 border-b border-ivory/15 py-6 last:border-b-0"
                 >
                   <span
@@ -488,10 +535,7 @@ export default function AboutUsPage() {
             </div>
 
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              {...fadeInViewMotion(allowMotion, { y: 16, duration: 0.6 })}
               className="md:col-span-5"
             >
               {/* Bake-to-order lead-time card */}
