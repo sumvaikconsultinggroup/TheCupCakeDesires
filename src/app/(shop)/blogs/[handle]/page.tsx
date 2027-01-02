@@ -5,6 +5,7 @@ import AsideSidebarNavigation from '@/components/aside-sidebar-navigation'
 import AsideSidebarCart from '@/components/aside-sidebar-cart'
 import JsonLd from '@/components/SE0/JsonLd'
 import connectDb from '@/lib/mongodb'
+import { generateBlogRecipeSchema } from '@/lib/blog-recipe-schema'
 import { sanitizeCmsHtml } from '@/lib/sanitize-cms-html'
 import { generateArticleSchema, generateBreadcrumbSchema, siteConfig } from '@/lib/seo'
 import { getBlogPostPage, getPublishedBlogBySlug } from '@/lib/storefront-catalog'
@@ -282,9 +283,22 @@ export default async function BlogPostPage({ params }: PageProps) {
     { name: post.title, url: `${siteConfig.url}/blogs/${handle}` },
   ])
 
+  // Recipe data, only for posts that print a full recipe
+  const recipeSchema = generateBlogRecipeSchema({
+    url: `${siteConfig.url}/blogs/${post.slug}`,
+    handle: post.slug,
+    content: contentHtml,
+    excerpt: post.excerpt,
+    image: post.featuredImage?.url,
+    author: typeof post.author === 'string' ? post.author : post.author?.name,
+    publishedAt: post.publishedAt?.toISOString?.() || post.publishedAt,
+  })
+
   return (
     <>
-      <JsonLd data={[articleSchema, breadcrumbSchema]} />
+      <JsonLd
+        data={recipeSchema ? [articleSchema, breadcrumbSchema, recipeSchema] : [articleSchema, breadcrumbSchema]}
+      />
       <Header />
       <HolidayClosureNotice />
       <BakeBlogPost

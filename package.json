@@ -18,6 +18,7 @@
     "test:redirect-hops": "tsx scripts/check-redirect-hops.ts",
     "test:isr-metadata": "tsx src/lib/isr-metadata-fail-closed.test.ts",
     "test:h1-canonical": "tsx src/lib/h1-canonical-guards.test.ts",
+    "test:blog-recipe": "tsx src/lib/blog-recipe-schema.test.ts",
     "check:product-heads": "tsx scripts/check-product-heads.ts"
   },
   "dependencies": {
